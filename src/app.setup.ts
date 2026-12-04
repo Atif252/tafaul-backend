@@ -117,11 +117,14 @@ export function configureApp(app: NestExpressApplication): void {
   // Strict limiter for the one brute-forceable auth endpoint. Deliberately
   // NOT applied to /auth/refresh-token, /auth/logout or
   // /auth/change-password, which are token-bearing and called routinely.
+  // Only failed attempts count: an office signing in every morning from one
+  // address must not lock itself out, while password guessing still does.
   app.use(
     '/auth/login',
     rateLimit({
       windowMs: limits.authWindowMs,
       max: limits.authMax,
+      skipSuccessfulRequests: true,
       handler: tooMany('Too many attempts, please try again later.', 'AUTH'),
       standardHeaders: true,
       legacyHeaders: false,

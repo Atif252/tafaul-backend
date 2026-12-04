@@ -6,6 +6,7 @@ import helmet from 'helmet';
 import { TimeoutInterceptor } from './common/interceptors/interceptors';
 import { GlobalValidationPipe } from './common/pipes/global-validation.pipe';
 import { rateLimitKey } from './common/utils/rate-limit-key';
+import { publicLeadsRateLimitKey } from './common/utils/site-client-ip';
 import { ConfigurationModule } from './configuration/configuration.module';
 import { ConfigurationService } from './configuration/configuration.service';
 import { setupSwagger } from './setup-swagger';
@@ -131,15 +132,19 @@ export function configureApp(app: NestExpressApplication): void {
     }),
   );
 
-  // The interest form is the only unauthenticated write in the API. Per IP
-  // here; LeadsService adds a per-mobile limit (INTEREST_LIMIT_PER_HOUR).
-  // When the website's server forwards the form, every lead shares its IP,
-  // so this ceiling is set well above one person's use.
+  // The interest form is the only unauthenticated write in the API. Per
+  // visitor address here; LeadsService adds a per-mobile limit
+  // (INTEREST_LIMIT_PER_HOUR). The website's server forwards the form, so
+  // every lead arrives from its address: when it proves itself with the
+  // shared secret, the bucket is the visitor's address it forwards in
+  // x-client-ip (see site-client-ip.ts).
+  const siteSecret = configService.siteSharedSecret;
   app.use(
     '/public/leads',
     rateLimit({
       windowMs: limits.publicLeadsWindowMs,
       max: limits.publicLeadsMax,
+      keyGenerator: (req) => publicLeadsRateLimitKey(req, siteSecret),
       skip: (req) => req.method !== 'POST',
       handler: tooMany(
         'Too many submissions, please try again later.',

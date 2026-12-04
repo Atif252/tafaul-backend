@@ -107,6 +107,19 @@ The interest form. The rules mirror the site's zod schema
 (`src/modules/Interest/interest.validation.ts`), so anything the form accepts is
 accepted here.
 
+Headers the website's server sends when it forwards the form:
+
+| Header | Value |
+|---|---|
+| `x-site-secret` | `REVALIDATE_SECRET`, the secret shared by the site and the backend |
+| `x-client-ip` | The visitor's address as the site saw it (IPv4 or IPv6) |
+
+The per-IP limiter keys on `x-client-ip` only when `x-site-secret` matches
+(compared in constant time) and `x-client-ip` is a valid address. Without them,
+or with a wrong secret or a malformed address, it keys on the connecting
+address, as for any other caller. A caller can't choose its own bucket without
+the secret.
+
 Request:
 
 ```json
@@ -146,10 +159,10 @@ Errors:
 | 400 | `VALIDATION_ERROR` | A rule above fails; `errors` lists each one |
 | 429 | `RATE_LIMITED` | More than `INTEREST_LIMIT_PER_HOUR` (default 10) leads for this mobile in the last hour, or too many requests from one IP (`PUBLIC_LEADS_RATE_LIMIT_*`) |
 
-When the site forwards the form from its server, every lead arrives from the
-site's IP, so keep `PUBLIC_LEADS_RATE_LIMIT_MAX` well above the expected volume
-per hour; the per-mobile limit is the one that stops a person or script
-repeating themselves.
+The per-IP ceiling is `PUBLIC_LEADS_RATE_LIMIT_MAX` per
+`PUBLIC_LEADS_RATE_LIMIT_WINDOW_MS` (20 an hour by default), per visitor when
+the site forwards the headers above. If the site forwards without them, every
+lead shares the site's own address and one bucket.
 
 ## The revalidate webhook (backend → site)
 
@@ -163,6 +176,10 @@ x-revalidate-secret: ${REVALIDATE_SECRET}
 
 { "tags": ["project:imtidad-wali-al-ahd-1"] }
 ```
+
+`REVALIDATE_SECRET` is the one secret shared by the two sides, used both ways:
+here, and as `x-site-secret` on forwarded interest forms. Set the same value on
+both.
 
 The site checks the secret and calls `revalidateTag` for each tag, so its next
 request fetches the inventory again. The call is fire-and-forget with a

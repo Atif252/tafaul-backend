@@ -62,8 +62,8 @@ All variables are listed, grouped, in `.env.example` (secrets left empty).
 | Docs | `ENABLE_DOCUMENTATION`, `SWAGGER_USER`, `SWAGGER_PASSWORD` |
 | Database | `DB_DIALECT` (`sqlite` \| `mysql` \| `postgres`), `DB_STORAGE` (sqlite, default `./data/dev.sqlite`), `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USERNAME`, `DB_PASSWORD`, `DB_LOGGING` |
 | Auth | `JWT_SECRET` (required; the app refuses to start without it), `JWT_EXPIRES_IN` (1h), `JWT_EXPIRATION_REFRESH_TIME` (30d), `REFRESH_REUSE_ENFORCE`, `RBAC_ENFORCE` |
-| Rate limits | `RATE_LIMIT_WINDOW_MS`/`RATE_LIMIT_MAX` (global), `AUTH_RATE_LIMIT_*` (`/auth/login`, failed attempts only), `PUBLIC_LEADS_RATE_LIMIT_*` (`POST /public/leads`, per IP), `INTEREST_LIMIT_PER_HOUR` (leads per mobile per hour, default 10) |
-| Website | `SITE_REVALIDATE_URL` (the site's `POST /api/revalidate`; empty skips the webhook), `REVALIDATE_SECRET` |
+| Rate limits | `RATE_LIMIT_WINDOW_MS`/`RATE_LIMIT_MAX` (global), `AUTH_RATE_LIMIT_*` (`/auth/login`, failed attempts only), `PUBLIC_LEADS_RATE_LIMIT_*` (`POST /public/leads`, per visitor address; see docs/public-api.md), `INTEREST_LIMIT_PER_HOUR` (leads per mobile per hour, default 10) |
+| Website | `SITE_REVALIDATE_URL` (the site's `POST /api/revalidate`; empty skips the webhook), `REVALIDATE_SECRET` (the secret shared by site and backend: sent to the webhook as `x-revalidate-secret`, expected from the site as `x-site-secret` with forwarded interest forms) |
 
 ## Database
 

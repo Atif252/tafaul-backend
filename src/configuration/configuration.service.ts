@@ -171,13 +171,24 @@ export class ConfigurationService {
   }
 
   /**
+   * The secret shared by the website and the backend (REVALIDATE_SECRET),
+   * used both ways: the backend sends it to the site's revalidate webhook
+   * (x-revalidate-secret), and the site sends it with forwarded interest
+   * forms (x-site-secret) so the lead limiter trusts its x-client-ip. Empty
+   * means neither is trusted.
+   */
+  get siteSharedSecret(): string {
+    return process.env.REVALIDATE_SECRET || '';
+  }
+
+  /**
    * The public site's cache webhook. With no URL the webhook is skipped (local
    * development, or before the site reads from the API).
    */
   get siteRevalidate() {
     return {
       url: process.env.SITE_REVALIDATE_URL?.trim() || '',
-      secret: process.env.REVALIDATE_SECRET || '',
+      secret: this.siteSharedSecret,
     };
   }
 }

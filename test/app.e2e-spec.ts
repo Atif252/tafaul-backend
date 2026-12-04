@@ -22,6 +22,8 @@ process.env.DB_DIALECT = 'sqlite';
 process.env.DB_STORAGE = STORAGE;
 process.env.JWT_SECRET = 'e2e-secret';
 process.env.REVALIDATE_SECRET = 'e2e-revalidate-secret';
+// Low enough to reach in a test; the plain interest-form posts below use 3.
+process.env.PUBLIC_LEADS_RATE_LIMIT_MAX = '5';
 
 interface Webhook {
   secret: string | undefined;
@@ -382,5 +384,42 @@ describe('Tafaul API (e2e)', () => {
     const adminDash = await asAdmin(api().get('/dashboard')).expect(200);
     expect(adminDash.body.data.recentActivity.length).toBeGreaterThan(0);
     expect(adminDash.body.data.leads.today).toBeGreaterThanOrEqual(1);
+  });
+  // Last: it uses up the connecting address's interest-form bucket.
+  it('keys the interest-form limiter on the visitor address the site vouches for', async () => {
+    const secret = 'e2e-revalidate-secret';
+    let n = 0;
+    const post = (ip: string, siteSecret: string) =>
+      api()
+        .post('/public/leads')
+        .set('x-site-secret', siteSecret)
+        .set('x-client-ip', ip)
+        .send({
+          name: 'زائر',
+          mobile: `05000001${String(n++).padStart(2, '0')}`,
+          consentText: 'أوافق',
+        });
+
+    // Visitor A, forwarded by the site: 5 allowed, the 6th refused.
+    for (let i = 0; i < 5; i++) await post('203.0.113.10', secret).expect(201);
+    const refused = await post('203.0.113.10', secret).expect(429);
+    expect(refused.body).toMatchObject({
+      code: 'RATE_LIMITED',
+      statusCode: 429,
+      path: '/public/leads',
+    });
+
+    // Visitor B through the same server has a bucket of their own.
+    await post('203.0.113.11', secret).expect(201);
+
+    // A wrong secret: x-client-ip is ignored and the connecting address's
+    // bucket fills up instead...
+    let status = 0;
+    for (let i = 0; i < 10 && status !== 429; i++) {
+      status = (await post('203.0.113.12', 'not-the-secret')).status;
+    }
+    expect(status).toBe(429);
+    // ...leaving 203.0.113.12's own bucket untouched.
+    await post('203.0.113.12', secret).expect(201);
   });
 });

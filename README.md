@@ -188,7 +188,7 @@ error code and its `details` (the plot and block numbers a rule refused) is in
 | PATCH | `/leads/:id/assign` | Admin |
 | PATCH | `/leads/:id/status` | both |
 | POST | `/leads/:id/notes` | both |
-| GET | `/sales` (status, projectSlug, salespersonId) | both |
+| GET | `/sales` (status, projectSlug, salespersonId, leadId) | both |
 | GET | `/sales/:id` | both |
 | POST | `/sales` (reserve) | both |
 | PATCH | `/sales/:id/complete` | both |

@@ -9,6 +9,7 @@ export interface SaleListFilters {
   /** -1 matches nothing (an unknown project slug). */
   projectId?: number;
   salespersonId?: number;
+  leadId?: number;
 }
 
 @Injectable()
@@ -81,6 +82,7 @@ export class SalesRepository {
     if (filters.salespersonId !== undefined) {
       where.salespersonId = filters.salespersonId;
     }
+    if (filters.leadId !== undefined) where.leadId = filters.leadId;
     const { count, rows } = await this.models.saleModel.findAndCountAll({
       where: where as WhereOptions,
       include: this.includes,

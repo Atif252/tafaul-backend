@@ -102,7 +102,10 @@ export class SalesService {
       {
         status: query.status,
         projectId,
+        // Sales stay pinned to their own sales whatever leadId they ask
+        // about, so a lead that isn't theirs shows nothing.
         salespersonId: ownerScope(actor, query.salespersonId) ?? undefined,
+        leadId: query.leadId,
       },
       paging.offset,
       paging.limit,

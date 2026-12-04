@@ -49,7 +49,7 @@ export class SalesController {
   @Get()
   @ApiOperation({
     summary:
-      'Sales (Sales: their own), filtered by status, project, salesperson',
+      'Sales (Sales: their own), filtered by status, project, salesperson, lead',
   })
   async findAll(@Req() req: AuthRequest, @Query() query: SalesParamsDto) {
     const paging = validatePaginationParams(query);

@@ -266,6 +266,31 @@ describe('SalesService (reservation rules on the seeded project)', () => {
     ).toBe(members.length);
   });
 
+  it('filters by lead, and Sales still see only their own sales of it', async () => {
+    const lead = await leadFor(sara);
+    const mine = await svc.sales.reserve(sara, {
+      projectSlug: P1,
+      plotIds: [await plotId(tdb.models, P1, 69)],
+      leadId: lead.id,
+      ...buyer,
+    });
+    // An admin records a second sale for the same lead under Omar.
+    const omars = await svc.sales.reserve(admin, {
+      projectSlug: P1,
+      plotIds: [await plotId(tdb.models, P1, 70)],
+      leadId: lead.id,
+      salespersonId: omar.id,
+      ...buyer,
+    });
+    const paging = { offset: 0, orderBy: 'reservedAt', order: 'ASC' as const };
+    const forAdmin = await svc.sales.list(admin, { leadId: lead.id }, paging);
+    expect(forAdmin.rows.map((s) => s.id)).toEqual([mine.id, omars.id]);
+    const forSara = await svc.sales.list(sara, { leadId: lead.id }, paging);
+    expect(forSara.rows.map((s) => s.id)).toEqual([mine.id]);
+    const forOmar = await svc.sales.list(omar, { leadId: lead.id }, paging);
+    expect(forOmar.rows.map((s) => s.id)).toEqual([omars.id]);
+  });
+
   it('Sales only list their own sales', async () => {
     const { rows } = await svc.sales.list(
       sara,

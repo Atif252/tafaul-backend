@@ -21,6 +21,15 @@ export class SalesParamsDto extends PaginationParamsDto {
   @IsString()
   projectSlug?: string;
 
+  @ApiPropertyOptional({
+    description:
+      'Sales for this lead (Sales: still only their own sales of it)',
+  })
+  @IsOptional()
+  @Type(() => Number)
+  @IsInt()
+  leadId?: number;
+
   @ApiPropertyOptional({ description: 'Admin only (Sales see their own)' })
   @IsOptional()
   @Type(() => Number)

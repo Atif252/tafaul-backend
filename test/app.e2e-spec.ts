@@ -295,9 +295,61 @@ describe('Tafaul API (e2e)', () => {
         buyerMobile: '0551234567',
       })
       .expect(400);
-    expect(res.body.code).toBe('BLOCK_SOLD_WHOLE');
+    const nos = (block.body.data.plots as { no: number }[]).map((p) => p.no);
+    expect(res.body).toMatchObject({
+      code: 'BLOCK_SOLD_WHOLE',
+      statusCode: 400,
+      details: { blockNo: 19, plotNos: nos, missingPlotNos: nos.slice(2) },
+    });
     const firstNo = (block.body.data.plots as { no: number }[])[0].no;
     expect((await inventoryPlot(firstNo)).status).toBe('available');
+  });
+
+  it('rule errors carry details naming the plots and blocks', async () => {
+    // Removing the price of an available plot in a priced project.
+    const price = await asAdmin(api().patch(`/plots/${await plotIdOf(65)}`))
+      .send({ price: null })
+      .expect(400);
+    expect(price.body).toEqual({
+      code: 'PLOT_PRICE_REQUIRED',
+      message: expect.any(String),
+      errors: [expect.any(String)],
+      details: { plotNos: [65] },
+      statusCode: 400,
+      timestamp: expect.any(String),
+      path: expect.any(String),
+    });
+
+    // Removing a whole block's price while it is available.
+    const blocks = await asAdmin(api().get(`/projects/${P1}/blocks`)).expect(
+      200,
+    );
+    const block21 = (blocks.body.data.blocks as any[]).find((b) => b.no === 21);
+    const blockPrice = await asAdmin(api().patch(`/blocks/${block21.id}`))
+      .send({ price: null })
+      .expect(400);
+    expect(blockPrice.body).toMatchObject({
+      code: 'BLOCK_PRICE_REQUIRED',
+      details: { blockNo: 21 },
+    });
+
+    // A sold plot can't be reserved.
+    const sold = await asAdmin(api().post('/sales'))
+      .send({
+        projectSlug: P1,
+        plotIds: [await plotIdOf(1)],
+        buyerName: 'محمد',
+        buyerMobile: '0551234567',
+      })
+      .expect(409);
+    expect(sold.body).toMatchObject({
+      code: 'PLOT_NOT_AVAILABLE',
+      details: { plotNos: [1] },
+    });
+
+    // Errors that name no records carry no details.
+    const missing = await api().get('/leads').expect(401);
+    expect(missing.body).not.toHaveProperty('details');
   });
 
   it('needs a token, and refuses a refresh token used as an access token', async () => {

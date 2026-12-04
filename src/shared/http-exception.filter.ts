@@ -47,6 +47,10 @@ export class AllExceptionsFilter implements ExceptionFilter {
     let message = 'Internal server error';
     // Separate lines of a validation failure, for a client that lists them.
     let errors: string[] | undefined;
+    // Machine-readable facts about the records a rule refused (plot and
+    // block numbers, counts), so a client can highlight them without parsing
+    // the message. Shapes per code: docs/errors.md.
+    let details: Record<string, unknown> | undefined;
 
     if (exception instanceof HttpException) {
       status = exception.getStatus();
@@ -66,6 +70,13 @@ export class AllExceptionsFilter implements ExceptionFilter {
           message = String(raw);
         }
         if (Array.isArray(res.errors)) errors = res.errors.map(String);
+        if (
+          res.details &&
+          typeof res.details === 'object' &&
+          !Array.isArray(res.details)
+        ) {
+          details = res.details;
+        }
         // Passport's 401 and Nest's own 4xx carry no code; give them one so
         // every error response has a code a client can switch on.
         if (!res.code) code = codeForStatus(status);
@@ -148,6 +159,7 @@ export class AllExceptionsFilter implements ExceptionFilter {
       code,
       message,
       ...(errors?.length ? { errors } : {}),
+      ...(details ? { details } : {}),
       statusCode: status,
       timestamp: new Date().toISOString(),
       path: request.url,

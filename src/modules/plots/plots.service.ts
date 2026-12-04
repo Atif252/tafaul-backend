@@ -110,7 +110,7 @@ export class PlotsService {
 
   async findOne(id: number) {
     const plot = await this.plotsRepo.findById(id);
-    if (!plot) throw this.plotNotFound();
+    if (!plot) throw this.plotNotFound({ plotIds: [id] });
     const [openSale, history] = await Promise.all([
       this.plotsRepo.openSaleFor(id),
       this.plotsRepo.history(id, PLOT_HISTORY_LIMIT),
@@ -127,7 +127,7 @@ export class PlotsService {
       });
     }
     const plot = await this.plotsRepo.findById(id);
-    if (!plot) throw this.plotNotFound();
+    if (!plot) throw this.plotNotFound({ plotIds: [id] });
     const project = (await this.projectsRepo.findById(plot.projectId))!;
 
     const change: PlotChange = {};
@@ -161,6 +161,7 @@ export class PlotsService {
         throw new NotFoundException({
           code: ErrorCode.BlockNotFound,
           message: `Block ${dto.blockNo} is not in ${project.name}.`,
+          details: { blockNo: dto.blockNo },
         });
       }
       where = { blockId };
@@ -287,30 +288,43 @@ export class PlotsService {
         { ...(where as object), projectId: project.id },
         transaction,
       );
-      if (!rows.length) throw this.plotNotFound();
       const requested = this.requestedIds(where);
+      if (!rows.length) {
+        throw this.plotNotFound(
+          requested ? { plotIds: [...requested] } : undefined,
+        );
+      }
       if (requested && requested.size !== rows.length) {
         const found = new Set(rows.map((r) => r.id));
         const missing = [...requested].filter((id) => !found.has(id));
         throw new NotFoundException({
           code: ErrorCode.PlotNotFound,
           message: `Plot id ${missing.join(', ')} is not in ${project.name}.`,
+          details: { plotIds: missing },
         });
       }
       const targets = rows.map(toRulePlot);
 
       if (options.setsStatus) {
-        const held = await this.plotsRepo.plotIdsInOpenSales(
+        const held = await this.plotsRepo.openSalesHolding(
           targets.map((p) => p.id),
           transaction,
         );
         if (held.length) {
+          const heldIds = new Set(held.map((h) => h.plotId));
           const nos = targets
-            .filter((p) => held.includes(p.id))
-            .map((p) => p.no);
+            .filter((p) => heldIds.has(p.id))
+            .map((p) => p.no)
+            .sort((a, b) => a - b);
           throw new ConflictException({
             code: ErrorCode.PlotInOpenSale,
             message: `Plot ${listNos(nos)} is held by an open reservation. Complete or cancel the sale instead.`,
+            details: {
+              plotNos: nos,
+              saleIds: [...new Set(held.map((h) => h.saleId))].sort(
+                (a, b) => a - b,
+              ),
+            },
           });
         }
       }
@@ -454,10 +468,11 @@ export class PlotsService {
     return null;
   }
 
-  private plotNotFound() {
+  private plotNotFound(details?: Record<string, unknown>) {
     return new NotFoundException({
       code: ErrorCode.PlotNotFound,
       message: 'Plot not found',
+      ...(details && { details }),
     });
   }
 

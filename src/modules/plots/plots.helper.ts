@@ -41,9 +41,14 @@ export interface RuleBlock {
 export interface RuleViolation {
   code: string;
   message: string;
+  /** The `details` of the error response; shapes in docs/errors.md. */
+  details: Record<string, unknown>;
 }
 
 const MAX_LISTED = 10;
+
+const sortedNos = (plots: { no: number }[]) =>
+  plots.map((p) => p.no).sort((a, b) => a - b);
 
 /** "12, 13, 14 and 9 more" */
 export function listNos(nos: number[]): string {
@@ -91,6 +96,7 @@ export function pricingViolations(
       violations.push({
         code: ErrorCode.BlockSoldWhole,
         message: `Block ${no} is sold whole, so all its plots must share one status (they would be ${statuses.join(' and ')}). Change the whole block at once.`,
+        details: { blockNo: no, plotNos: sortedNos(members) },
       });
     }
     const anyAvailable = members.some((p) => p.status === PlotStatus.AVAILABLE);
@@ -98,6 +104,7 @@ export function pricingViolations(
       violations.push({
         code: ErrorCode.BlockPriceRequired,
         message: `Block ${no} is sold whole and has available plots, so it needs a block price.`,
+        details: { blockNo: no },
       });
     }
   }
@@ -113,6 +120,7 @@ export function pricingViolations(
       violations.push({
         code: ErrorCode.PlotPriceRequired,
         message: `An available plot in a priced project needs a price: plot ${listNos(unpriced.map((p) => p.no))}.`,
+        details: { plotNos: sortedNos(unpriced) },
       });
     }
   }
@@ -137,6 +145,7 @@ export function reservationViolations(
     violations.push({
       code: ErrorCode.PlotNotAvailable,
       message: `Only available plots can be reserved: plot ${listNos(notAvailable.map((p) => p.no))} is not available.`,
+      details: { plotNos: sortedNos(notAvailable) },
     });
   }
   violations.push(...wholeBlockViolations(selected, blocks, blockMembers));
@@ -168,6 +177,11 @@ export function wholeBlockViolations(
       violations.push({
         code: ErrorCode.BlockSoldWhole,
         message: `Block ${no} is sold whole: all ${members.length} of its plots go together (missing plot ${listNos(missing.map((p) => p.no))}).`,
+        details: {
+          blockNo: no,
+          plotNos: sortedNos(members),
+          missingPlotNos: sortedNos(missing),
+        },
       });
     }
   }
@@ -175,9 +189,10 @@ export function wholeBlockViolations(
 }
 
 /**
- * Throws the first violation's code, with every violation in `errors`. A
- * plot that is not available is a 409 (someone else got there first); the
- * rest are 400s (the request itself can never succeed as sent).
+ * Throws the first violation's code and details, with every violation's
+ * message in `errors`. A plot that is not available is a 409 (someone else got
+ * there first); the rest are 400s (the request itself can never succeed as
+ * sent).
  */
 export function assertNoViolations(violations: RuleViolation[]): void {
   if (!violations.length) return;
@@ -186,6 +201,7 @@ export function assertNoViolations(violations: RuleViolation[]): void {
     code: first.code,
     message: violations.map((v) => v.message).join(' '),
     errors: violations.map((v) => v.message),
+    details: first.details,
   };
   if (first.code === ErrorCode.PlotNotAvailable) {
     throw new ConflictException(body);

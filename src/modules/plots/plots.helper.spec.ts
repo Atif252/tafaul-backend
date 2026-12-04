@@ -50,6 +50,7 @@ describe('pricingViolations (the site’s buildCatalog rules)', () => {
     );
     expect(codes(v)).toEqual(['PLOT_PRICE_REQUIRED']);
     expect(v[0].message).toContain('plot 56');
+    expect(v[0].details).toEqual({ plotNos: [56] });
   });
 
   it('allows an unpriced plot that is sold or reserved, or in an unpriced project', () => {
@@ -76,16 +77,16 @@ describe('pricingViolations (the site’s buildCatalog rules)', () => {
     const split = wholePlots.map((p, i) =>
       i === 0 ? { ...p, status: PlotStatus.SOLD } : p,
     );
-    expect(codes(pricingViolations({ priced: true }, [whole], split))).toEqual([
-      'BLOCK_SOLD_WHOLE',
-    ]);
+    const v = pricingViolations({ priced: true }, [whole], split);
+    expect(codes(v)).toEqual(['BLOCK_SOLD_WHOLE']);
+    expect(v[0].details).toEqual({ blockNo: 19, plotNos: [101, 102, 103] });
   });
 
   it('needs a block price while a whole block is available in a priced project', () => {
     const unpricedBlock = { ...whole, price: null };
-    expect(
-      codes(pricingViolations({ priced: true }, [unpricedBlock], wholePlots)),
-    ).toEqual(['BLOCK_PRICE_REQUIRED']);
+    const v = pricingViolations({ priced: true }, [unpricedBlock], wholePlots);
+    expect(codes(v)).toEqual(['BLOCK_PRICE_REQUIRED']);
+    expect(v[0].details).toEqual({ blockNo: 19 });
     // ...but not once it is sold, nor in an unpriced project.
     const sold = wholePlots.map((p) => ({ ...p, status: PlotStatus.SOLD }));
     expect(pricingViolations({ priced: true }, [unpricedBlock], sold)).toEqual(
@@ -125,6 +126,7 @@ describe('reservationViolations', () => {
       [],
     );
     expect(codes(v)).toEqual(['PLOT_NOT_AVAILABLE']);
+    expect(v[0].details).toEqual({ plotNos: [7] });
   });
 
   it('refuses part of a block sold whole and names what is missing', () => {
@@ -136,6 +138,11 @@ describe('reservationViolations', () => {
     expect(codes(v)).toEqual(['BLOCK_SOLD_WHOLE']);
     expect(v[0].message).toContain('Block 19');
     expect(v[0].message).toContain('103');
+    expect(v[0].details).toEqual({
+      blockNo: 19,
+      plotNos: [101, 102, 103],
+      missingPlotNos: [103],
+    });
   });
 });
 
@@ -146,11 +153,35 @@ describe('assertNoViolations', () => {
 
   it('throws 409 for a plot someone else took, 400 for the rest', () => {
     expect(() =>
-      assertNoViolations([{ code: 'PLOT_NOT_AVAILABLE', message: 'x' }]),
+      assertNoViolations([
+        { code: 'PLOT_NOT_AVAILABLE', message: 'x', details: {} },
+      ]),
     ).toThrow(ConflictException);
     expect(() =>
-      assertNoViolations([{ code: 'BLOCK_SOLD_WHOLE', message: 'x' }]),
+      assertNoViolations([
+        { code: 'BLOCK_SOLD_WHOLE', message: 'x', details: {} },
+      ]),
     ).toThrow(BadRequestException);
+  });
+
+  it('carries the first violation’s details and every message', () => {
+    try {
+      assertNoViolations([
+        { code: 'BLOCK_SOLD_WHOLE', message: 'a', details: { blockNo: 19 } },
+        {
+          code: 'PLOT_PRICE_REQUIRED',
+          message: 'b',
+          details: { plotNos: [5] },
+        },
+      ]);
+    } catch (e) {
+      expect((e as BadRequestException).getResponse()).toEqual({
+        code: 'BLOCK_SOLD_WHOLE',
+        message: 'a b',
+        errors: ['a', 'b'],
+        details: { blockNo: 19 },
+      });
+    }
   });
 });
 

@@ -87,7 +87,11 @@ describe('SalesService (reservation rules on the seeded project)', () => {
         ...buyer,
       }),
     );
-    expect(res).toMatchObject({ status: 409, code: 'PLOT_NOT_AVAILABLE' });
+    expect(res).toMatchObject({
+      status: 409,
+      code: 'PLOT_NOT_AVAILABLE',
+      details: { plotNos: [1] },
+    });
   });
 
   it('refuses the same plot twice (the second reservation loses)', async () => {
@@ -120,6 +124,11 @@ describe('SalesService (reservation rules on the seeded project)', () => {
       }),
     );
     expect(res).toMatchObject({ status: 400, code: 'BLOCK_SOLD_WHOLE' });
+    expect(res.details).toEqual({
+      blockNo: 19,
+      plotNos: members.map((p) => p.no),
+      missingPlotNos: members.slice(5).map((p) => p.no),
+    });
     const still = await tdb.models.plotModel.count({
       where: { blockId: block!.id, status: PlotStatus.AVAILABLE },
     });
@@ -202,6 +211,7 @@ describe('SalesService (reservation rules on the seeded project)', () => {
     expect(await failure(svc.sales.complete(sara, reserved.id))).toMatchObject({
       status: 409,
       code: 'INVALID_STATUS_TRANSITION',
+      details: { saleId: reserved.id, status: 'completed' },
     });
     expect(
       await failure(svc.sales.cancel(admin, reserved.id, 'too late')),

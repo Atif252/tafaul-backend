@@ -44,12 +44,14 @@ export const SALE_TRANSITIONS: Record<
 export function assertTransition(
   current: SaleStatus,
   transition: SaleTransition,
+  saleId?: number,
 ): void {
   const rule = SALE_TRANSITIONS[transition];
   if (current !== rule.from) {
     throw new ConflictException({
       code: ErrorCode.InvalidStatusTransition,
       message: `Only a reserved sale can be ${transition === 'complete' ? 'completed' : 'cancelled'}; this one is ${current}.`,
+      details: { saleId: saleId ?? null, status: current },
     });
   }
 }

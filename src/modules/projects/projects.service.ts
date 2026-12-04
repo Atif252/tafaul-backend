@@ -14,6 +14,7 @@ export class ProjectsService {
       throw new NotFoundException({
         code: ErrorCode.ProjectNotFound,
         message: `No project with the slug "${slug}"`,
+        details: { slug },
       });
     }
     return project;

@@ -20,10 +20,11 @@ import { UsersParamsDto } from './dto/users-params.dto';
 import { User, UserStats } from './users.interface';
 import { UsersRepository } from './users.repository';
 
-const notFound = () =>
+const notFound = (userId: number) =>
   new NotFoundException({
     code: ErrorCode.UserNotFound,
     message: 'Staff member not found',
+    details: { userId },
   });
 
 const notOnYourself = (what: string) =>
@@ -99,7 +100,7 @@ export class UsersService {
 
   async update(actor: AuthUser, id: number, dto: UpdateUserDto) {
     const user = await this.usersRepo.findById(id);
-    if (!user) throw notFound();
+    if (!user) throw notFound(id);
     if (user.id === actor.id && dto.role && dto.role !== user.role) {
       throw notOnYourself('change the role of');
     }
@@ -131,7 +132,7 @@ export class UsersService {
   /** Deactivates an account and ends its sessions, so it is out at once. */
   async deactivate(actor: AuthUser, id: number) {
     const user = await this.usersRepo.findById(id);
-    if (!user) throw notFound();
+    if (!user) throw notFound(id);
     if (user.id === actor.id) throw notOnYourself('deactivate');
 
     if (user.isActive) {
@@ -153,7 +154,7 @@ export class UsersService {
 
   async activate(actor: AuthUser, id: number) {
     const user = await this.usersRepo.findById(id);
-    if (!user) throw notFound();
+    if (!user) throw notFound(id);
     if (!user.isActive) {
       await user.update({ isActive: true });
       void this.activityLogService.safeLog({
@@ -175,7 +176,7 @@ export class UsersService {
    */
   async resetPassword(actor: AuthUser, id: number) {
     const user = await this.usersRepo.findById(id);
-    if (!user) throw notFound();
+    if (!user) throw notFound(id);
     if (user.id === actor.id) throw notOnYourself('reset the password of');
 
     const password = temporaryPassword();

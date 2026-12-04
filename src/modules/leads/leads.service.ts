@@ -37,10 +37,11 @@ interface Paging {
   order: 'ASC' | 'DESC';
 }
 
-const leadNotFound = () =>
+const leadNotFound = (leadId: number) =>
   new NotFoundException({
     code: ErrorCode.LeadNotFound,
     message: 'Lead not found',
+    details: { leadId },
   });
 
 @Injectable()
@@ -156,7 +157,7 @@ export class LeadsService {
   /** A lead the caller may see (Sales: assigned to them), or 404/403. */
   async getOwned(actor: AuthUser, id: number, withNotes = false) {
     const lead = await this.leadsRepo.findById(id, withNotes);
-    if (!lead) throw leadNotFound();
+    if (!lead) throw leadNotFound(id);
     assertOwnership({
       role: actor.role,
       actorId: actor.id,
@@ -222,7 +223,7 @@ export class LeadsService {
 
   async assign(actor: AuthUser, id: number, assignedToId: number | null) {
     const lead = await this.leadsRepo.findById(id);
-    if (!lead) throw leadNotFound();
+    if (!lead) throw leadNotFound(id);
     let assigneeName: string | null = null;
     if (assignedToId !== null) {
       assigneeName = (await this.assertAssignable(assignedToId)).name;
@@ -329,12 +330,14 @@ export class LeadsService {
       throw new NotFoundException({
         code: ErrorCode.UserNotFound,
         message: 'Staff member not found',
+        details: { userId },
       });
     }
     if (!user.isActive) {
       throw new BadRequestException({
         code: ErrorCode.UserInactive,
         message: `${user.name}'s account is deactivated.`,
+        details: { userId },
       });
     }
     return user;

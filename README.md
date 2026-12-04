@@ -156,7 +156,9 @@ route, and for records a Sales user may only see when they own them, with
 ## Endpoints
 
 Envelope as in hhc-backend: `{ success, message, data }`, errors
-`{ code, message, errors?, statusCode, timestamp, path }`. Lists take
+`{ code, message, errors?, details?, statusCode, timestamp, path }`. Every
+error code and its `details` (the plot and block numbers a rule refused) is in
+[docs/errors.md](docs/errors.md). Lists take
 `offset`, `limit`, `orderBy` (an allowlist per list), `order` and return
 `{ count, offset, limit, orderBy, order, <items> }`. Prices are riyals.
 
@@ -265,6 +267,7 @@ src/
   scripts/create-admin.ts
 scripts/check-route-authz.js  run by yarn lint
 docs/public-api.md            the website's contract
+docs/errors.md                every error code and its details
 ```
 
 ## Departures from hhc-backend

@@ -24,6 +24,7 @@ Error:
   "code": "PROJECT_NOT_FOUND",
   "message": "No project with the slug \"x\"",
   "errors": ["…"],
+  "details": { "slug": "x" },
   "statusCode": 404,
   "timestamp": "2026-12-03T10:00:00.000Z",
   "path": "/public/projects/x/inventory"
@@ -31,6 +32,8 @@ Error:
 ```
 
 `errors` is present only when there is more than one line to show (validation).
+`details` is present only on errors that name specific records. Every code and
+its `details` shape is listed in [errors.md](errors.md).
 
 ## GET /public/projects/:slug/inventory
 

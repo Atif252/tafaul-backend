@@ -101,7 +101,11 @@ describe('PlotsService (price and status changes)', () => {
         price: null,
       }),
     );
-    expect(res).toMatchObject({ status: 400, code: 'PLOT_PRICE_REQUIRED' });
+    expect(res).toMatchObject({
+      status: 400,
+      code: 'PLOT_PRICE_REQUIRED',
+      details: { plotNos: [69] },
+    });
   });
 
   it('allows removing a price once the plot is sold, and in an unpriced project', async () => {
@@ -245,7 +249,11 @@ describe('PlotsService (price and status changes)', () => {
           value: 1,
         }),
       ),
-    ).toMatchObject({ status: 404, code: 'BLOCK_NOT_FOUND' });
+    ).toMatchObject({
+      status: 404,
+      code: 'BLOCK_NOT_FOUND',
+      details: { blockNo: 999 },
+    });
     // A Rawabi plot id is not in project 1.
     expect(
       await failure(
@@ -269,7 +277,11 @@ describe('PlotsService (price and status changes)', () => {
     const res = await failure(
       svc.plots.update(admin, id, { status: PlotStatus.AVAILABLE }),
     );
-    expect(res).toMatchObject({ status: 409, code: 'PLOT_IN_OPEN_SALE' });
+    expect(res).toMatchObject({
+      status: 409,
+      code: 'PLOT_IN_OPEN_SALE',
+      details: { plotNos: [75], saleIds: [expect.any(Number)] },
+    });
     // Its price may still change.
     await svc.plots.update(admin, id, { price: 999_999 });
   });

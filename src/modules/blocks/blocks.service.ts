@@ -43,12 +43,14 @@ export class BlocksService {
       throw new NotFoundException({
         code: ErrorCode.BlockNotFound,
         message: 'Block not found',
+        details: { blockId: id },
       });
     }
     if (!block.wholeSale && priceRiyals !== null) {
       throw new BadRequestException({
         code: ErrorCode.InvalidInput,
         message: `Block ${block.no} is not sold whole, so it has no block price. Price its plots instead.`,
+        details: { blockNo: block.no },
       });
     }
     const project = (await this.projectsRepo.findById(block.projectId))!;

@@ -53,17 +53,20 @@ import {
 import { SaleRow } from './sales.interface';
 import { SalesRepository } from './sales.repository';
 
-const saleNotFound = () =>
+const saleNotFound = (saleId: number) =>
   new NotFoundException({
     code: ErrorCode.SaleNotFound,
     message: 'Sale not found',
+    details: { saleId },
   });
 
-const someoneElseFirst = () =>
+/** A conditional update moved fewer plots than asked: someone got there first. */
+const someoneElseFirst = (plots: { no: number }[]) =>
   new ConflictException({
     code: ErrorCode.PlotNotAvailable,
     message:
       'One of these plots was changed by someone else a moment ago. Reload and try again.',
+    details: { plotNos: plots.map((p) => p.no).sort((a, b) => a - b) },
   });
 
 @Injectable()
@@ -111,7 +114,7 @@ export class SalesService {
   /** A sale the caller may see (Sales: their own), or 404/403. */
   async findOne(actor: AuthUser, id: number): Promise<SaleRow> {
     const sale = await this.salesRepo.findById(id);
-    if (!sale) throw saleNotFound();
+    if (!sale) throw saleNotFound(id);
     assertOwnership({
       role: actor.role,
       actorId: actor.id,
@@ -146,9 +149,11 @@ export class SalesService {
       );
       if (rows.length !== plotIds.length) {
         const found = new Set(rows.map((r) => r.id));
+        const missing = plotIds.filter((id) => !found.has(id));
         throw new NotFoundException({
           code: ErrorCode.PlotNotFound,
-          message: `Plot id ${plotIds.filter((id) => !found.has(id)).join(', ')} not found.`,
+          message: `Plot id ${missing.join(', ')} not found.`,
+          details: { plotIds: missing },
         });
       }
       const elsewhere = rows.filter((r) => r.projectId !== project.id);
@@ -156,6 +161,9 @@ export class SalesService {
         throw new BadRequestException({
           code: ErrorCode.PlotProjectMismatch,
           message: `Plot ${listNos(elsewhere.map((r) => r.no))} is not in ${project.name}.`,
+          details: {
+            plotNos: elsewhere.map((r) => r.no).sort((a, b) => a - b),
+          },
         });
       }
       const selected = rows.map(toRulePlot);
@@ -180,7 +188,7 @@ export class SalesService {
         PlotStatus.RESERVED,
         transaction,
       );
-      if (moved !== plotIds.length) throw someoneElseFirst();
+      if (moved !== plotIds.length) throw someoneElseFirst(selected);
 
       const agreedPrice =
         dto.agreedPrice !== undefined
@@ -237,7 +245,7 @@ export class SalesService {
     reason?: string,
   ): Promise<SaleRow> {
     const current = await this.findOne(actor, id);
-    assertTransition(current.status, step);
+    assertTransition(current.status, step, id);
     const rule = SALE_TRANSITIONS[step];
     const project = (await this.projectsRepo.findById(current.projectId))!;
     const lead = current.leadId
@@ -247,8 +255,8 @@ export class SalesService {
 
     const outcome = await sequelize.transaction(async (transaction) => {
       const sale = await this.salesRepo.lockSale(id, transaction);
-      if (!sale) throw saleNotFound();
-      assertTransition(sale.status, step);
+      if (!sale) throw saleNotFound(id);
+      assertTransition(sale.status, step, id);
 
       const plotIds = await this.salesRepo.plotIdsOf(id, transaction);
       const plots = (
@@ -292,7 +300,7 @@ export class SalesService {
         rule.plotsTo,
         transaction,
       );
-      if (moved !== plotIds.length) throw someoneElseFirst();
+      if (moved !== plotIds.length) throw someoneElseFirst(plots);
 
       const now = new Date();
       await sale.update(
@@ -432,12 +440,14 @@ export class SalesService {
       throw new NotFoundException({
         code: ErrorCode.UserNotFound,
         message: 'Salesperson not found',
+        details: { userId: dto.salespersonId },
       });
     }
     if (!user.isActive) {
       throw new BadRequestException({
         code: ErrorCode.UserInactive,
         message: `${user.name}'s account is deactivated.`,
+        details: { userId: user.id },
       });
     }
     return user.id;

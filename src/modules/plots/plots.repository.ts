@@ -175,14 +175,14 @@ export class PlotsRepository {
     return this.lockPlots({ blockId: { [Op.in]: ids } }, transaction);
   }
 
-  /** Of these plots, the ones an open (reserved) sale holds. */
-  async plotIdsInOpenSales(
+  /** Of these plots, the ones an open (reserved) sale holds, with that sale. */
+  async openSalesHolding(
     plotIds: number[],
     transaction?: Transaction,
-  ): Promise<number[]> {
+  ): Promise<{ plotId: number; saleId: number }[]> {
     if (!plotIds.length) return [];
     const rows = await this.models.salePlotModel.findAll({
-      attributes: ['plotId'],
+      attributes: ['plotId', 'saleId'],
       where: { plotId: { [Op.in]: plotIds } },
       include: [
         {
@@ -195,7 +195,7 @@ export class PlotsRepository {
       ],
       transaction,
     });
-    return [...new Set(rows.map((r) => r.plotId))];
+    return rows.map((r) => ({ plotId: r.plotId, saleId: r.saleId }));
   }
 
   async openSaleFor(plotId: number): Promise<OpenSaleRef | null> {

@@ -9,6 +9,8 @@ import { RuleBlock } from './plots.helper';
 import { OpenSaleRef, PlotRow } from './plots.interface';
 
 export interface PlotListFilters {
+  /** Plot ids. */
+  ids?: number[];
   block?: number;
   status?: PlotStatus;
   use?: PlotUse;
@@ -43,6 +45,7 @@ export class PlotsRepository {
   ): Promise<{ count: number; rows: PlotRow[] }> {
     const { plotModel, blockModel } = this.models;
     const where: Record<string | symbol, unknown> = { projectId };
+    if (filters.ids) where.id = { [Op.in]: [...new Set(filters.ids)] };
     if (filters.status) where.status = filters.status;
     if (filters.use) where.use = filters.use;
     if (filters.sale) where.sale = filters.sale;

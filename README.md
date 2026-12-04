@@ -175,7 +175,7 @@ error code and its `details` (the plot and block numbers a rule refused) is in
 | PATCH | `/users/:id/deactivate`, `/users/:id/activate` | Admin |
 | POST | `/users/:id/reset-password` | Admin |
 | GET | `/projects` (counts and area by status, available stock value) | both |
-| GET | `/projects/:slug/plots` (block, status, use, sale, areaMin/Max, priceMin/Max, search = plot number) | both |
+| GET | `/projects/:slug/plots` (ids = comma-separated plot ids, max 200; block, status, use, sale, areaMin/Max, priceMin/Max, search = plot number) | both |
 | POST | `/projects/:slug/plots/bulk` (`plotIds` or `blockNo`; `setStatus` \| `setPrice` \| `adjustPercent`) | Admin |
 | GET | `/plots/:id` (with its open reservation and history) | both |
 | PATCH | `/plots/:id` (price, status) | Admin |

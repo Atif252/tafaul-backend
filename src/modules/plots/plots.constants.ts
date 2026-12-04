@@ -12,6 +12,9 @@ export const PLOT_ORDER_BY = [
 export const BULK_ACTIONS = ['setStatus', 'setPrice', 'adjustPercent'] as const;
 export type BulkAction = (typeof BULK_ACTIONS)[number];
 
+/** Most plot ids one GET /projects/:slug/plots?ids= may ask for. */
+export const MAX_PLOT_IDS = 200;
+
 /** Largest selection one bulk request may change. */
 export const MAX_BULK_PLOTS = 2000;
 

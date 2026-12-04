@@ -46,7 +46,7 @@ export class ProjectPlotsController {
   @Get()
   @ApiOperation({
     summary:
-      "A project's plots, filtered by block, status, use, sale, area and price range; search by plot number",
+      "A project's plots, filtered by ids, block, status, use, sale, area and price range; search by plot number",
   })
   @ApiParam({ name: 'slug', example: 'imtidad-wali-al-ahd-1' })
   async findAll(@Param('slug') slug: string, @Query() query: PlotsParamsDto) {

@@ -64,6 +64,14 @@ describe('PlotsService (price and status changes)', () => {
       expect(Number(p.price)).toBeLessThanOrEqual(900_000_00);
     }
 
+    const ids = [
+      await plotId(tdb.models, P1, 57),
+      await plotId(tdb.models, P1, 56),
+      await plotId(tdb.models, RAWABI, 1), // another project's: not returned
+    ];
+    const known = await svc.plots.list(P1, { ids }, paging);
+    expect(known.rows.map((p) => p.no)).toEqual([56, 57]);
+
     const byBlock = await svc.plots.list(
       P1,
       {},

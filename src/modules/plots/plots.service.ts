@@ -91,6 +91,7 @@ export class PlotsService {
     return this.plotsRepo.getList(
       project.id,
       {
+        ids: query.ids,
         block: query.block,
         status: query.status,
         use: query.use,

@@ -1,6 +1,7 @@
 import {
   Body,
   Controller,
+  Delete,
   Get,
   Param,
   ParseIntPipe,
@@ -138,6 +139,19 @@ export class UsersController {
       { data: { user: new UserResponseEntity(user) } },
       'Staff account reactivated',
     );
+  }
+
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(UserRole.ADMIN)
+  @Delete(':id')
+  @ApiOperation({
+    summary:
+      'Delete an account with no leads or sales (soft delete; ends its sessions)',
+  })
+  @ApiParam({ name: 'id', type: Number })
+  async remove(@Req() req: AuthRequest, @Param('id', ParseIntPipe) id: number) {
+    await this.usersService.remove(req.user, id);
+    return ResponseBuilder.ok({ data: { id } }, 'Staff account deleted');
   }
 
   @UseGuards(JwtAuthGuard, RolesGuard)

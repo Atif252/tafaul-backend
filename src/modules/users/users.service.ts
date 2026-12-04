@@ -174,6 +174,39 @@ export class UsersService {
   }
 
   /**
+   * DELETE /users/:id: soft delete, only for an account with nothing to its
+   * name (no leads assigned, no sales as salesperson); otherwise 409
+   * USER_HAS_RECORDS with the counts, so the admin can reassign or deactivate
+   * instead. Their sessions end at once.
+   */
+  async remove(actor: AuthUser, id: number): Promise<void> {
+    const user = await this.usersRepo.findById(id);
+    if (!user) throw notFound(id);
+    if (user.id === actor.id) throw notOnYourself('delete');
+
+    const counts = await this.usersRepo.recordCounts(user.id);
+    if (counts.leads || counts.sales) {
+      throw new ConflictException({
+        code: ErrorCode.UserHasRecords,
+        message: `${user.name} still has ${counts.leads} lead(s) assigned and ${counts.sales} sale(s). Reassign the leads, or deactivate the account instead.`,
+        details: counts,
+      });
+    }
+
+    await this.usersRepo.revokeSessions(user.id);
+    await this.usersRepo.softDelete(user.id);
+    void this.activityLogService.safeLog({
+      ...ActivityLogService.actorFields(actor),
+      action: ActivityAction.USER_DELETED,
+      entityType: ActivityEntityType.USER,
+      entityId: user.id,
+      label: user.name,
+      description: `${actor.name} deleted the account of ${user.name}`,
+      metadata: { email: user.email, role: user.role },
+    });
+  }
+
+  /**
    * A new temporary password for someone locked out. Their sessions end and
    * they must change it after signing in. Not for your own account: use
    * PATCH /auth/change-password.

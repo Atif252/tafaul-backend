@@ -130,6 +130,22 @@ export class UsersRepository {
     });
   }
 
+  /** Leads assigned to a user and sales where they are the salesperson (deleted ones aside). */
+  async recordCounts(
+    userId: number,
+  ): Promise<{ leads: number; sales: number }> {
+    const [leads, sales] = await Promise.all([
+      this.models.leadModel.count({ where: { assignedToId: userId } }),
+      this.models.saleModel.count({ where: { salespersonId: userId } }),
+    ]);
+    return { leads, sales };
+  }
+
+  /** Soft delete (paranoid). */
+  async softDelete(userId: number): Promise<void> {
+    await this.models.userModel.destroy({ where: { id: userId } });
+  }
+
   /** Ends every live session of a user; their tokens stop working at once. */
   async revokeSessions(userId: number): Promise<number> {
     const [count] = await this.models.userSessionModel.update(

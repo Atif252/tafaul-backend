@@ -26,6 +26,9 @@ export const ErrorCode = {
   CannotChangeSelf: 'CANNOT_CHANGE_SELF',
   // An assignee or salesperson who is deactivated.
   UserInactive: 'USER_INACTIVE',
+  // Deleting a staff account that still has leads assigned or sales as
+  // salesperson. details: { leads, sales } (counts).
+  UserHasRecords: 'USER_HAS_RECORDS',
 
   // Inventory.
   ProjectNotFound: 'PROJECT_NOT_FOUND',

@@ -20,6 +20,7 @@ import {
 import { ConfigurationService } from 'src/configuration/configuration.service';
 import { DatabaseService } from 'src/database/database.service';
 import { ErrorCode } from 'src/shared/error-codes';
+import { ANONYMISED_LEAD_NAME } from '../activity-log/activity-log.labels';
 import { ActivityLogService } from '../activity-log/activity-log.service';
 import { ProjectsService } from '../projects/projects.service';
 import { CreateLeadDto } from './dto/create-lead.dto';
@@ -284,6 +285,83 @@ export class LeadsService {
       metadata: { noteId: note.id, ...this.projectMeta(lead) },
     });
     return this.findOne(actor, id);
+  }
+
+  /** DELETE /leads/:id (Admin): soft delete. The row stays for the figures. */
+  async remove(actor: AuthUser, id: number): Promise<void> {
+    const lead = await this.leadsRepo.findById(id);
+    if (!lead) throw leadNotFound(id);
+    await this.leadsRepo.softDelete(id);
+    void this.activityLogService.safeLog({
+      ...ActivityLogService.actorFields(actor),
+      action: ActivityAction.LEAD_DELETED,
+      entityType: ActivityEntityType.LEAD,
+      entityId: id,
+      label: lead.name,
+      projectId: lead.projectId,
+      description: `${actor.name} deleted the lead ${lead.name}`,
+      metadata: this.projectMeta(lead),
+    });
+  }
+
+  /**
+   * PATCH /leads/:id/anonymise (Admin): the person's data goes, the lead's
+   * place in the figures stays. Name → placeholder; mobile, broker and plot
+   * text cleared; notes deleted; and the lead's earlier activity rows are
+   * blanked too (label, name and mobile in descriptions, those fields in
+   * `changes`). Status and assignment are kept. Works on a deleted lead as
+   * well; a second call changes nothing.
+   *
+   * Not touched: sales the lead bought, whose buyer name and mobile are the
+   * sale's own record.
+   */
+  async anonymise(actor: AuthUser, id: number) {
+    const lead = await this.leadsRepo.findById(id, false, true);
+    if (!lead) throw leadNotFound(id);
+
+    if (!lead.anonymisedAt) {
+      const sequelize = this.dbService.getSequelize();
+      await sequelize.transaction(async (transaction) => {
+        await this.leadsRepo.update(
+          id,
+          {
+            name: ANONYMISED_LEAD_NAME,
+            mobile: '',
+            broker: null,
+            plotText: null,
+            anonymisedAt: new Date(),
+          },
+          transaction,
+        );
+        await this.leadsRepo.deleteNotes(id, transaction);
+        await this.activityLogService.scrubEntity(
+          ActivityEntityType.LEAD,
+          id,
+          {
+            label: ANONYMISED_LEAD_NAME,
+            blankFields: ['name', 'mobile', 'broker', 'plotText'],
+            replace: new Map([
+              [lead.name, ANONYMISED_LEAD_NAME],
+              [lead.mobile, ''],
+            ]),
+          },
+          transaction,
+        );
+      });
+      void this.activityLogService.safeLog({
+        ...ActivityLogService.actorFields(actor),
+        action: ActivityAction.LEAD_ANONYMISED,
+        entityType: ActivityEntityType.LEAD,
+        entityId: id,
+        label: ANONYMISED_LEAD_NAME,
+        projectId: lead.projectId,
+        description: `${actor.name} anonymised a lead`,
+        metadata: this.projectMeta(lead),
+      });
+    }
+
+    const after = (await this.leadsRepo.findById(id, true, true))!;
+    return { lead: after, sameMobile: 1 };
   }
 
   /** GET /leads/export.csv: the same filters and ownership as the list. */

@@ -56,6 +56,7 @@ describe('Tafaul API (e2e)', () => {
     ).expect(200);
     return res.body.data.plots[0].id as number;
   };
+  const settle = () => new Promise((r) => setTimeout(r, 50));
   const until = async (check: () => boolean) => {
     for (let i = 0; i < 50 && !check(); i++) {
       await new Promise((r) => setTimeout(r, 20));
@@ -449,6 +450,141 @@ describe('Tafaul API (e2e)', () => {
     expect(adminDash.body.data.recentActivity.length).toBeGreaterThan(0);
     expect(adminDash.body.data.leads.today).toBeGreaterThanOrEqual(1);
   });
+  it('anonymises a lead: the person goes from the lead and from its log', async () => {
+    const created = await asAdmin(api().post('/leads'))
+      .send({
+        name: 'نورة الحربي',
+        mobile: '0561112233',
+        projectSlug: P1,
+        plotText: '56',
+        broker: 'FAL-9',
+        assignedToId: salesId,
+        note: 'نورة تفضل الزاوية',
+      })
+      .expect(201);
+    const id = created.body.data.lead.id as number;
+    await asSales(api().patch(`/leads/${id}/status`))
+      .send({ status: 'contacted' })
+      .expect(200);
+
+    const logsFor = () =>
+      asAdmin(
+        api().get('/activity-logs').query({ entityType: 'LEAD', entityId: id }),
+      ).expect(200);
+    const before = await logsFor();
+    expect(before.body.data.activityLogs[0].entityLabel).toBe('نورة الحربي');
+
+    // Admin only.
+    await asSales(api().patch(`/leads/${id}/anonymise`)).expect(403);
+    const res = await asAdmin(api().patch(`/leads/${id}/anonymise`)).expect(
+      200,
+    );
+    expect(res.body.data.lead).toMatchObject({
+      id,
+      name: 'عميل محذوف',
+      mobile: null,
+      broker: null,
+      plotText: null,
+      status: 'contacted',
+      assignedTo: { id: salesId },
+      duplicateMobileCount: 0,
+      notes: [],
+    });
+    expect(typeof res.body.data.lead.anonymisedAt).toBe('string');
+
+    await settle(); // let the LEAD_ANONYMISED row land
+    const after = await logsFor();
+    const rows = after.body.data.activityLogs as any[];
+    expect(rows[0]).toMatchObject({
+      action: 'LEAD_ANONYMISED',
+      entityLabel: 'عميل محذوف',
+    });
+    expect(rows.every((r) => r.entityLabel === 'عميل محذوف')).toBe(true);
+    const dump = JSON.stringify(rows);
+    expect(dump).not.toContain('نورة');
+    expect(dump).not.toContain('0561112233');
+  });
+
+  it('deletes a lead (admin, soft) and logs it', async () => {
+    const created = await asAdmin(api().post('/leads'))
+      .send({ name: 'عميل مؤقت', mobile: '0569998877' })
+      .expect(201);
+    const id = created.body.data.lead.id as number;
+    await asSales(api().delete(`/leads/${id}`)).expect(403);
+    const res = await asAdmin(api().delete(`/leads/${id}`)).expect(200);
+    expect(res.body).toEqual({
+      success: true,
+      message: 'Lead deleted',
+      data: { id },
+    });
+    const gone = await asAdmin(api().get(`/leads/${id}`)).expect(404);
+    expect(gone.body).toMatchObject({
+      code: 'LEAD_NOT_FOUND',
+      details: { leadId: id },
+    });
+    await settle();
+    const logs = await asAdmin(
+      api()
+        .get('/activity-logs')
+        .query({ action: 'LEAD_DELETED', entityId: id }),
+    ).expect(200);
+    expect(logs.body.data.activityLogs[0]).toMatchObject({
+      entityType: 'LEAD',
+      entityLabel: 'عميل مؤقت',
+    });
+  });
+
+  it('deletes a staff account only when nothing is assigned to it', async () => {
+    // Sara has a lead assigned and a sale: refused, with the counts.
+    const busy = await asAdmin(api().delete(`/users/${salesId}`)).expect(409);
+    expect(busy.body).toMatchObject({
+      code: 'USER_HAS_RECORDS',
+      details: { leads: expect.any(Number), sales: expect.any(Number) },
+    });
+    expect(busy.body.details.leads).toBeGreaterThan(0);
+    expect(busy.body.details.sales).toBeGreaterThan(0);
+
+    // Not yourself, and not as Sales.
+    const me = await asAdmin(api().get('/auth/me')).expect(200);
+    const self = await asAdmin(
+      api().delete(`/users/${me.body.data.user.id}`),
+    ).expect(400);
+    expect(self.body.code).toBe('CANNOT_CHANGE_SELF');
+    await asSales(api().delete(`/users/${salesId}`)).expect(403);
+
+    // A clean account goes, and its session with it.
+    const created = await asAdmin(api().post('/users'))
+      .send({ name: 'خالد', email: 'khaled@tafaul.test', role: 'sales' })
+      .expect(201);
+    const userId = created.body.data.user.id as number;
+    const login = await api()
+      .post('/auth/login')
+      .send({
+        email: 'khaled@tafaul.test',
+        password: created.body.data.temporaryPassword,
+      })
+      .expect(201);
+    const token = login.body.data.tokens.accessToken;
+    const res = await asAdmin(api().delete(`/users/${userId}`)).expect(200);
+    expect(res.body.data).toEqual({ id: userId });
+    await api()
+      .get('/auth/me')
+      .set('Authorization', `Bearer ${token}`)
+      .expect(401);
+    const list = await asAdmin(api().get('/users')).expect(200);
+    expect((list.body.data.users as any[]).map((u) => u.id)).not.toContain(
+      userId,
+    );
+
+    await settle();
+    const logs = await asAdmin(
+      api()
+        .get('/activity-logs')
+        .query({ action: 'USER_DELETED', entityId: userId }),
+    ).expect(200);
+    expect(logs.body.data.activityLogs[0].entityLabel).toBe('خالد');
+  });
+
   // Last: it uses up the connecting address's interest-form bucket.
   it('keys the interest-form limiter on the visitor address the site vouches for', async () => {
     const secret = 'e2e-revalidate-secret';

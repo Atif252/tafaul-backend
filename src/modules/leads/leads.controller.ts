@@ -1,6 +1,7 @@
 import {
   Body,
   Controller,
+  Delete,
   Get,
   Header,
   Param,
@@ -169,6 +170,40 @@ export class LeadsController {
     return ResponseBuilder.ok<GetLeadResult>(
       { data: { lead: new LeadDetailResponseEntity(lead, sameMobile) } },
       'Lead status updated',
+    );
+  }
+
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(UserRole.ADMIN)
+  @Delete(':id')
+  @ApiOperation({
+    summary: 'Delete a lead (soft delete; it stays in the figures)',
+  })
+  @ApiParam({ name: 'id', type: Number })
+  async remove(@Req() req: AuthRequest, @Param('id', ParseIntPipe) id: number) {
+    await this.leadsService.remove(req.user, id);
+    return ResponseBuilder.ok({ data: { id } }, 'Lead deleted');
+  }
+
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(UserRole.ADMIN)
+  @Patch(':id/anonymise')
+  @ApiOperation({
+    summary:
+      "Remove a lead's personal data (name, mobile, broker, plot, notes, and in its log), keeping its status and assignment",
+  })
+  @ApiParam({ name: 'id', type: Number })
+  async anonymise(
+    @Req() req: AuthRequest,
+    @Param('id', ParseIntPipe) id: number,
+  ) {
+    const { lead, sameMobile } = await this.leadsService.anonymise(
+      req.user,
+      id,
+    );
+    return ResponseBuilder.ok<GetLeadResult>(
+      { data: { lead: new LeadDetailResponseEntity(lead, sameMobile) } },
+      'Lead anonymised',
     );
   }
 

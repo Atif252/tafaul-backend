@@ -44,8 +44,9 @@ Every error response has the same envelope:
 | `RATE_LIMITED` | 429 | none | A rate limit, or the interest form's per-mobile limit |
 | `PASSWORD_UNCHANGED` | 400 | none | The new password equals the current one |
 | `EMAIL_TAKEN` | 409 | none | Another account (deleted ones included) has this email |
-| `CANNOT_CHANGE_SELF` | 400 | none | An admin deactivating, demoting or resetting the password of their own account |
+| `CANNOT_CHANGE_SELF` | 400 | none | An admin deactivating, deleting, demoting or resetting the password of their own account |
 | `USER_NOT_FOUND` | 404 | `{ userId }` | An unknown or deleted staff account (as the target, an assignee or a salesperson) |
+| `USER_HAS_RECORDS` | 409 | `{ leads, sales }` | `DELETE /users/:id` on someone with leads assigned (`leads`: how many) or sales as salesperson (`sales`: how many, any status) |
 | `USER_INACTIVE` | 400 | `{ userId }` | Assigning a lead, or recording a sale, for a deactivated account |
 | `PROJECT_NOT_FOUND` | 404 | `{ slug }` | An unknown project slug |
 | `BLOCK_NOT_FOUND` | 404 | `{ blockNo }` or `{ blockId }` | `{ blockNo }`: a bulk change by `blockNo` names a block not in the project. `{ blockId }`: `PATCH /blocks/:id` with an unknown id |

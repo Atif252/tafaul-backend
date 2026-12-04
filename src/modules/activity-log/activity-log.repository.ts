@@ -1,5 +1,5 @@
 import { Injectable, Logger } from '@nestjs/common';
-import { Op, WhereOptions } from 'sequelize';
+import { Op, Transaction, WhereOptions } from 'sequelize';
 import {
   ActivityAction,
   ActivityEntityType,
@@ -76,6 +76,46 @@ export class ActivityLogRepository {
       this.logger.error('Failed to bulk-create activity logs:', error);
       return 0;
     }
+  }
+
+  /**
+   * Removes personal data from every row about one record (anonymising a
+   * lead): sets metadata.label, blanks the given fields in `changes`, and
+   * replaces the given words in descriptions. Row by row so it runs the same
+   * on every engine (JSON update functions differ). Returns rows changed.
+   */
+  async scrubEntity(
+    entityType: ActivityEntityType,
+    entityId: number,
+    scrub: {
+      label: string;
+      blankFields: string[];
+      replace: Map<string, string>;
+    },
+    transaction?: Transaction,
+  ): Promise<number> {
+    const rows = await this.model.findAll({
+      where: { entityType, entityId },
+      transaction,
+    });
+    const parse = (value: unknown) =>
+      typeof value === 'string' ? JSON.parse(value) : value;
+    for (const row of rows) {
+      const metadata = { ...(parse(row.metadata) ?? {}), label: scrub.label };
+      let changes = parse(row.changes);
+      if (changes && typeof changes === 'object') {
+        changes = { ...changes };
+        for (const field of scrub.blankFields) {
+          if (changes[field]) changes[field] = { from: null, to: null };
+        }
+      }
+      let description = row.description;
+      for (const [word, replacement] of scrub.replace) {
+        if (word) description = description.split(word).join(replacement);
+      }
+      await row.update({ metadata, changes, description }, { transaction });
+    }
+    return rows.length;
   }
 
   async findAll(

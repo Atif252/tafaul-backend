@@ -42,11 +42,16 @@ export class LeadsRepository {
 
   /**
    * Leads from this mobile since `since`, soft-deleted ones included: deleting
-   * a lead must not give a flooding number its budget back.
+   * a lead must not give a flooding number its budget back. Anonymised leads
+   * no longer carry the number, so they don't count.
    */
   async countByMobileSince(mobile: string, since: Date): Promise<number> {
     return this.models.leadModel.count({
-      where: { mobile, createdAt: { [Op.gte]: since } },
+      where: {
+        mobile,
+        createdAt: { [Op.gte]: since },
+        anonymisedAt: { [Op.is]: null },
+      },
       paranoid: false,
     });
   }
@@ -94,22 +99,27 @@ export class LeadsRepository {
     return { count, rows: rows.map((r) => r.toJSON<LeadRow>()) };
   }
 
-  /** How many leads (soft-deleted ones aside) carry each mobile. */
+  /** How many leads (soft-deleted and anonymised ones aside) carry each mobile. */
   async countsByMobile(mobiles: string[]): Promise<Map<string, number>> {
-    const unique = [...new Set(mobiles)];
+    const unique = [...new Set(mobiles)].filter((m) => m !== '');
     if (!unique.length) return new Map();
     const rows = (await this.models.leadModel.findAll({
       attributes: ['mobile', [fn('COUNT', col('id')), 'count']],
-      where: { mobile: { [Op.in]: unique } },
+      where: { mobile: { [Op.in]: unique }, anonymisedAt: { [Op.is]: null } },
       group: ['mobile'],
       raw: true,
     })) as unknown as { mobile: string; count: number | string }[];
     return new Map(rows.map((r) => [r.mobile, Number(r.count)]));
   }
 
-  async findById(id: number, withNotes = false): Promise<LeadRow | null> {
+  async findById(
+    id: number,
+    withNotes = false,
+    includeDeleted = false,
+  ): Promise<LeadRow | null> {
     const { leadNoteModel, userModel } = this.models;
     const row = await this.models.leadModel.findByPk(id, {
+      paranoid: !includeDeleted,
       include: [
         ...this.includes,
         ...(withNotes
@@ -143,6 +153,21 @@ export class LeadsRepository {
   ): Promise<void> {
     await this.models.leadModel.update(patch, {
       where: { id },
+      transaction,
+      // Anonymising also reaches soft-deleted leads.
+      paranoid: false,
+    });
+  }
+
+  /** Soft delete (paranoid): the row stays for the figures it is part of. */
+  async softDelete(id: number): Promise<void> {
+    await this.models.leadModel.destroy({ where: { id } });
+  }
+
+  /** Removes a lead's notes for good (anonymising). */
+  async deleteNotes(leadId: number, transaction?: Transaction) {
+    return this.models.leadNoteModel.destroy({
+      where: { leadId },
       transaction,
     });
   }

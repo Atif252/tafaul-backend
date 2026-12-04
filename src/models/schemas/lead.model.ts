@@ -13,6 +13,7 @@ class Lead extends Model {
   declare source: LeadSource;
   declare status: LeadStatus;
   declare assignedToId: number | null;
+  declare anonymisedAt: Date | null;
   declare createdAt: Date;
   declare updatedAt: Date;
   declare deletedAt: Date | null;
@@ -36,7 +37,7 @@ const schema = (sequelize: Sequelize) => {
       mobile: {
         type: DataTypes.STRING(10),
         allowNull: false,
-        comment: 'Saudi mobile, normalised to 05XXXXXXXX',
+        comment: "Saudi mobile, normalised to 05XXXXXXXX ('' once anonymised)",
       },
       broker: {
         type: DataTypes.STRING(20),
@@ -64,6 +65,12 @@ const schema = (sequelize: Sequelize) => {
         type: DataTypes.INTEGER,
         allowNull: true,
         comment: 'Staff member following the lead up',
+      },
+      anonymisedAt: {
+        type: DataTypes.DATE,
+        allowNull: true,
+        comment:
+          'When the lead was anonymised (name replaced; mobile, broker, plot text and notes removed)',
       },
     },
     {

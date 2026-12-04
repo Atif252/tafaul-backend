@@ -10,6 +10,11 @@ export enum ActivityAction {
   LEAD_ASSIGNED = 'LEAD_ASSIGNED',
   LEAD_STATUS_CHANGED = 'LEAD_STATUS_CHANGED',
   LEAD_NOTE_ADDED = 'LEAD_NOTE_ADDED',
+  // Removal. A deleted lead is soft-deleted (still counted in figures it was
+  // part of). Anonymising also blanks the lead's earlier rows: their label,
+  // the name and mobile in descriptions and changes.
+  LEAD_DELETED = 'LEAD_DELETED',
+  LEAD_ANONYMISED = 'LEAD_ANONYMISED',
 
   // Sales. The plots each sale moved are listed in metadata.plotNos; every
   // plot also gets its own PLOT_STATUS_CHANGED row so its history is complete.
@@ -24,6 +29,7 @@ export enum ActivityAction {
   USER_ACTIVATED = 'USER_ACTIVATED',
   USER_PASSWORD_RESET = 'USER_PASSWORD_RESET',
   USER_PASSWORD_CHANGED = 'USER_PASSWORD_CHANGED',
+  USER_DELETED = 'USER_DELETED',
 }
 
 export enum ActivityEntityType {

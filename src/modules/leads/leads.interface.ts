@@ -12,6 +12,7 @@ export interface LeadRow {
   source: LeadSource;
   status: LeadStatus;
   assignedToId: number | null;
+  anonymisedAt?: Date | null;
   createdAt: Date;
   updatedAt: Date;
   project?: { id: number; slug: string; name: string } | null;
@@ -43,7 +44,8 @@ export class LeadNoteResponseEntity {
 export class LeadResponseEntity {
   id: number;
   name: string;
-  mobile: string;
+  /** Null once the lead is anonymised. */
+  mobile: string | null;
   broker: string | null;
   plotText: string | null;
   source: LeadSource;
@@ -52,13 +54,15 @@ export class LeadResponseEntity {
   assignedTo: { id: number; name: string } | null;
   /** Other leads with the same mobile number (0 = none). */
   duplicateMobileCount: number;
+  /** When an Admin anonymised the lead; null otherwise. */
+  anonymisedAt: Date | null;
   createdAt: Date;
   updatedAt: Date;
 
   constructor(lead: LeadRow, sameMobileTotal: number) {
     this.id = lead.id;
     this.name = lead.name;
-    this.mobile = lead.mobile;
+    this.mobile = lead.anonymisedAt || !lead.mobile ? null : lead.mobile;
     this.broker = lead.broker ?? null;
     this.plotText = lead.plotText ?? null;
     this.source = lead.source;
@@ -73,7 +77,10 @@ export class LeadResponseEntity {
     this.assignedTo = lead.assignedTo
       ? { id: lead.assignedTo.id, name: lead.assignedTo.name }
       : null;
-    this.duplicateMobileCount = Math.max(0, sameMobileTotal - 1);
+    this.duplicateMobileCount = lead.anonymisedAt
+      ? 0
+      : Math.max(0, sameMobileTotal - 1);
+    this.anonymisedAt = lead.anonymisedAt ?? null;
     this.createdAt = lead.createdAt;
     this.updatedAt = lead.updatedAt;
   }

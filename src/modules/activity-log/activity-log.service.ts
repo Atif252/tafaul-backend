@@ -1,4 +1,5 @@
 import { Injectable, Logger } from '@nestjs/common';
+import { Transaction } from 'sequelize';
 import {
   ActivityAction,
   ActivityEntityType,
@@ -165,6 +166,25 @@ export class ActivityLogService {
     }
 
     return Object.keys(changes).length > 0 ? changes : null;
+  }
+
+  /** See ActivityLogRepository.scrubEntity. Part of the caller's transaction. */
+  async scrubEntity(
+    entityType: ActivityEntityType,
+    entityId: number,
+    scrub: {
+      label: string;
+      blankFields: string[];
+      replace: Map<string, string>;
+    },
+    transaction?: Transaction,
+  ): Promise<number> {
+    return this.activityLogRepo.scrubEntity(
+      entityType,
+      entityId,
+      scrub,
+      transaction,
+    );
   }
 
   async findAll(

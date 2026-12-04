@@ -138,12 +138,13 @@ exactly (`src/database/seeders/seed.spec.ts`).
 | Leads: list, read, change status, add notes | all | assigned to them |
 | Leads: add by hand | ✓ (assign to anyone) | ✓ (assigned to themselves) |
 | Leads: assign | ✓ | ✗ |
+| Leads: delete, anonymise | ✓ | ✗ |
 | Leads: CSV export | all | their own |
 | Sales: list, read | all | where they are the salesperson |
 | Reserve plots | ✓ (for any salesperson) | ✓ (as themselves, for their own leads) |
 | Complete a sale | ✓ | their own |
 | Cancel a sale | ✓ | ✗ |
-| Staff accounts | ✓ | ✗ |
+| Staff accounts (create, edit, deactivate, delete) | ✓ | ✗ |
 | Activity log | ✓ | ✗ |
 | Dashboard | everything + recent activity | their own figures |
 
@@ -174,6 +175,7 @@ error code and its `details` (the plot and block numbers a rule refused) is in
 | PATCH | `/users/:id` (name, phone, role) | Admin |
 | PATCH | `/users/:id/deactivate`, `/users/:id/activate` | Admin |
 | POST | `/users/:id/reset-password` | Admin |
+| DELETE | `/users/:id` (soft; only with no leads assigned and no sales, else 409 `USER_HAS_RECORDS`) | Admin |
 | GET | `/projects` (counts and area by status, available stock value) | both |
 | GET | `/projects/:slug/plots` (ids = comma-separated plot ids, max 200; block, status, use, sale, areaMin/Max, priceMin/Max, search = plot number) | both |
 | POST | `/projects/:slug/plots/bulk` (`plotIds` or `blockNo`; `setStatus` \| `setPrice` \| `adjustPercent`) | Admin |
@@ -188,6 +190,8 @@ error code and its `details` (the plot and block numbers a rule refused) is in
 | PATCH | `/leads/:id/assign` | Admin |
 | PATCH | `/leads/:id/status` | both |
 | POST | `/leads/:id/notes` | both |
+| DELETE | `/leads/:id` (soft delete) | Admin |
+| PATCH | `/leads/:id/anonymise` | Admin |
 | GET | `/sales` (status, projectSlug, salespersonId, leadId) | both |
 | GET | `/sales/:id` | both |
 | POST | `/sales` (reserve) | both |
@@ -221,6 +225,24 @@ is saved (a refused change saves nothing):
   block price for a block sold whole).
 - The lead follows the sale: reserved on reservation, won on completion, back to
   contacted on cancellation.
+
+### Removing records
+
+- `DELETE /leads/:id` soft-deletes (paranoid): the lead disappears from reads
+  but stays in the figures, and still counts against its mobile's hourly limit.
+- `PATCH /leads/:id/anonymise` removes the person and keeps the record. The name
+  becomes 'عميل محذوف', and the mobile, broker and plot text are cleared (the API
+  returns `mobile: null`). The notes are deleted, and the lead's earlier
+  activity rows are blanked: their label, the name and mobile in descriptions,
+  and those fields in `changes`. Status and assignment stay, so the figures stay
+  right. Anonymised leads no longer count for the per-mobile limit or the
+  duplicate-mobile flag. Sales the person bought keep their own buyer name and
+  mobile.
+- `DELETE /users/:id` soft-deletes an account with no leads assigned and no
+  sales as salesperson. Otherwise it answers 409 `USER_HAS_RECORDS` with
+  `{ leads, sales }`, so the admin reassigns the leads or deactivates instead.
+  The account's sessions end, and its email stays taken.
+- Every removal writes an activity row.
 
 Every price, status, lead, sale and staff change writes an `activity_logs` row
 with `{ field: { from, to } }` changes (prices in riyals), through

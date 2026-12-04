@@ -1,0 +1,394 @@
+[
+ {
+  "block": 3,
+  "plotCount": 15,
+  "availableCount": 2,
+  "wholeSale": false,
+  "value": null
+ },
+ {
+  "block": 4,
+  "plotCount": 16,
+  "availableCount": 9,
+  "wholeSale": false,
+  "value": null
+ },
+ {
+  "block": 5,
+  "plotCount": 5,
+  "availableCount": 4,
+  "wholeSale": false,
+  "value": null
+ },
+ {
+  "block": 14,
+  "plotCount": 10,
+  "availableCount": 1,
+  "wholeSale": false,
+  "value": null
+ },
+ {
+  "block": 15,
+  "plotCount": 10,
+  "availableCount": 7,
+  "wholeSale": false,
+  "value": null
+ },
+ {
+  "block": 17,
+  "plotCount": 26,
+  "availableCount": 16,
+  "wholeSale": false,
+  "value": null
+ },
+ {
+  "block": 18,
+  "plotCount": 6,
+  "availableCount": 5,
+  "wholeSale": false,
+  "value": null
+ },
+ {
+  "block": 19,
+  "plotCount": 12,
+  "availableCount": 12,
+  "wholeSale": true,
+  "value": 9365082
+ },
+ {
+  "block": 20,
+  "plotCount": 14,
+  "availableCount": 13,
+  "wholeSale": false,
+  "value": null
+ },
+ {
+  "block": 21,
+  "plotCount": 7,
+  "availableCount": 7,
+  "wholeSale": true,
+  "value": 5344736
+ },
+ {
+  "block": 22,
+  "plotCount": 19,
+  "availableCount": 19,
+  "wholeSale": true,
+  "value": 13471064
+ },
+ {
+  "block": 23,
+  "plotCount": 7,
+  "availableCount": 6,
+  "wholeSale": false,
+  "value": null
+ },
+ {
+  "block": 24,
+  "plotCount": 16,
+  "availableCount": 14,
+  "wholeSale": false,
+  "value": null
+ },
+ {
+  "block": 25,
+  "plotCount": 13,
+  "availableCount": 12,
+  "wholeSale": false,
+  "value": null
+ },
+ {
+  "block": 26,
+  "plotCount": 8,
+  "availableCount": 6,
+  "wholeSale": false,
+  "value": null
+ },
+ {
+  "block": 27,
+  "plotCount": 20,
+  "availableCount": 18,
+  "wholeSale": false,
+  "value": null
+ },
+ {
+  "block": 28,
+  "plotCount": 18,
+  "availableCount": 18,
+  "wholeSale": true,
+  "value": 15953116
+ },
+ {
+  "block": 29,
+  "plotCount": 12,
+  "availableCount": 11,
+  "wholeSale": false,
+  "value": null
+ },
+ {
+  "block": 30,
+  "plotCount": 19,
+  "availableCount": 19,
+  "wholeSale": true,
+  "value": 14283138
+ },
+ {
+  "block": 31,
+  "plotCount": 7,
+  "availableCount": 7,
+  "wholeSale": true,
+  "value": 5169852
+ },
+ {
+  "block": 32,
+  "plotCount": 14,
+  "availableCount": 14,
+  "wholeSale": true,
+  "value": 11600524
+ },
+ {
+  "block": 33,
+  "plotCount": 14,
+  "availableCount": 12,
+  "wholeSale": false,
+  "value": null
+ },
+ {
+  "block": 34,
+  "plotCount": 16,
+  "availableCount": 1,
+  "wholeSale": false,
+  "value": null
+ },
+ {
+  "block": 35,
+  "plotCount": 20,
+  "availableCount": 12,
+  "wholeSale": false,
+  "value": null
+ },
+ {
+  "block": 36,
+  "plotCount": 18,
+  "availableCount": 18,
+  "wholeSale": true,
+  "value": 17935091
+ },
+ {
+  "block": 37,
+  "plotCount": 16,
+  "availableCount": 16,
+  "wholeSale": true,
+  "value": 11839216
+ },
+ {
+  "block": 38,
+  "plotCount": 14,
+  "availableCount": 14,
+  "wholeSale": true,
+  "value": 10531812
+ },
+ {
+  "block": 39,
+  "plotCount": 12,
+  "availableCount": 12,
+  "wholeSale": true,
+  "value": 9974915
+ },
+ {
+  "block": 40,
+  "plotCount": 18,
+  "availableCount": 17,
+  "wholeSale": false,
+  "value": null
+ },
+ {
+  "block": 41,
+  "plotCount": 20,
+  "availableCount": 14,
+  "wholeSale": false,
+  "value": null
+ },
+ {
+  "block": 43,
+  "plotCount": 22,
+  "availableCount": 21,
+  "wholeSale": false,
+  "value": null
+ },
+ {
+  "block": 44,
+  "plotCount": 14,
+  "availableCount": 14,
+  "wholeSale": true,
+  "value": 16627202
+ },
+ {
+  "block": 45,
+  "plotCount": 7,
+  "availableCount": 5,
+  "wholeSale": false,
+  "value": null
+ },
+ {
+  "block": 46,
+  "plotCount": 22,
+  "availableCount": 19,
+  "wholeSale": false,
+  "value": null
+ },
+ {
+  "block": 47,
+  "plotCount": 7,
+  "availableCount": 4,
+  "wholeSale": false,
+  "value": null
+ },
+ {
+  "block": 48,
+  "plotCount": 8,
+  "availableCount": 4,
+  "wholeSale": false,
+  "value": null
+ },
+ {
+  "block": 49,
+  "plotCount": 18,
+  "availableCount": 16,
+  "wholeSale": false,
+  "value": null
+ },
+ {
+  "block": 50,
+  "plotCount": 16,
+  "availableCount": 11,
+  "wholeSale": false,
+  "value": null
+ },
+ {
+  "block": 52,
+  "plotCount": 15,
+  "availableCount": 5,
+  "wholeSale": false,
+  "value": null
+ },
+ {
+  "block": 53,
+  "plotCount": 10,
+  "availableCount": 10,
+  "wholeSale": true,
+  "value": 8044844
+ },
+ {
+  "block": 54,
+  "plotCount": 10,
+  "availableCount": 3,
+  "wholeSale": false,
+  "value": null
+ },
+ {
+  "block": 55,
+  "plotCount": 11,
+  "availableCount": 9,
+  "wholeSale": false,
+  "value": null
+ },
+ {
+  "block": 56,
+  "plotCount": 26,
+  "availableCount": 8,
+  "wholeSale": false,
+  "value": null
+ },
+ {
+  "block": 57,
+  "plotCount": 16,
+  "availableCount": 16,
+  "wholeSale": true,
+  "value": 15575956
+ },
+ {
+  "block": 58,
+  "plotCount": 18,
+  "availableCount": 18,
+  "wholeSale": true,
+  "value": 15923535
+ },
+ {
+  "block": 59,
+  "plotCount": 22,
+  "availableCount": 20,
+  "wholeSale": false,
+  "value": null
+ },
+ {
+  "block": 60,
+  "plotCount": 19,
+  "availableCount": 19,
+  "wholeSale": true,
+  "value": 15174307
+ },
+ {
+  "block": 61,
+  "plotCount": 10,
+  "availableCount": 10,
+  "wholeSale": true,
+  "value": 9043757
+ },
+ {
+  "block": 62,
+  "plotCount": 24,
+  "availableCount": 2,
+  "wholeSale": false,
+  "value": null
+ },
+ {
+  "block": 63,
+  "plotCount": 28,
+  "availableCount": 4,
+  "wholeSale": false,
+  "value": null
+ },
+ {
+  "block": 64,
+  "plotCount": 22,
+  "availableCount": 21,
+  "wholeSale": false,
+  "value": null
+ },
+ {
+  "block": 65,
+  "plotCount": 20,
+  "availableCount": 20,
+  "wholeSale": true,
+  "value": 18052747
+ },
+ {
+  "block": 66,
+  "plotCount": 27,
+  "availableCount": 27,
+  "wholeSale": true,
+  "value": 25221112
+ },
+ {
+  "block": 67,
+  "plotCount": 20,
+  "availableCount": 20,
+  "wholeSale": true,
+  "value": 17601263
+ },
+ {
+  "block": 68,
+  "plotCount": 20,
+  "availableCount": 19,
+  "wholeSale": false,
+  "value": null
+ },
+ {
+  "block": 69,
+  "plotCount": 16,
+  "availableCount": 16,
+  "wholeSale": true,
+  "value": 14009548
+ }
+]

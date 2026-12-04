@@ -1,0 +1,3811 @@
+[
+ {
+  "no": 1,
+  "block": 1,
+  "area": 664.97,
+  "sides": {
+   "north": 22,
+   "south": 20.2,
+   "east": 30.08,
+   "west": 24.84
+  },
+  "use": "mixed",
+  "status": "available"
+ },
+ {
+  "no": 2,
+  "block": 1,
+  "area": 680.3,
+  "sides": {
+   "north": 22.16,
+   "south": 24.21,
+   "east": 28.82,
+   "west": 30.08
+  },
+  "use": "mixed",
+  "status": "available"
+ },
+ {
+  "no": 3,
+  "block": 1,
+  "area": 873.57,
+  "sides": {
+   "north": null,
+   "south": null,
+   "east": null,
+   "west": null
+  },
+  "use": "mixed",
+  "status": "available"
+ },
+ {
+  "no": 4,
+  "block": 1,
+  "area": 731.47,
+  "sides": {
+   "north": 30,
+   "south": 33.45,
+   "east": 23.31,
+   "west": 23.06
+  },
+  "use": "mixed",
+  "status": "available"
+ },
+ {
+  "no": 5,
+  "block": 1,
+  "area": 652.3,
+  "sides": {
+   "north": 32.43,
+   "south": 23.29,
+   "east": 17.16,
+   "west": 16.26
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 6,
+  "block": 1,
+  "area": 585.88,
+  "sides": {
+   "north": 22.03,
+   "south": 32.43,
+   "east": 17,
+   "west": 13.99
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 7,
+  "block": 1,
+  "area": 600,
+  "sides": {
+   "north": 30,
+   "south": 30,
+   "east": 20,
+   "west": 20
+  },
+  "use": "mixed",
+  "status": "available"
+ },
+ {
+  "no": 8,
+  "block": 1,
+  "area": 600,
+  "sides": {
+   "north": 30,
+   "south": 30,
+   "east": 10.01,
+   "west": 20
+  },
+  "use": "mixed",
+  "status": "available"
+ },
+ {
+  "no": 9,
+  "block": 1,
+  "area": 600,
+  "sides": {
+   "north": 30,
+   "south": 30,
+   "east": 20,
+   "west": 20
+  },
+  "use": "mixed",
+  "status": "available"
+ },
+ {
+  "no": 10,
+  "block": 1,
+  "area": 856.74,
+  "sides": {
+   "north": 24.27,
+   "south": 30,
+   "east": 30,
+   "west": 19.84
+  },
+  "use": "mixed",
+  "status": "available"
+ },
+ {
+  "no": 11,
+  "block": 1,
+  "area": 932.66,
+  "sides": {
+   "north": 20,
+   "south": 36.9,
+   "east": 30,
+   "west": 29.99
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 12,
+  "block": 1,
+  "area": 600,
+  "sides": {
+   "north": 20,
+   "south": 20,
+   "east": 30,
+   "west": 30
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 13,
+  "block": 1,
+  "area": 645,
+  "sides": {
+   "north": 21.5,
+   "south": 21.5,
+   "east": 30,
+   "west": 30
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 14,
+  "block": 1,
+  "area": 645,
+  "sides": {
+   "north": 21.5,
+   "south": 21.5,
+   "east": 30,
+   "west": 30
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 15,
+  "block": 1,
+  "area": 645,
+  "sides": {
+   "north": 21.5,
+   "south": 21.5,
+   "east": 30,
+   "west": 30
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 16,
+  "block": 1,
+  "area": 645,
+  "sides": {
+   "north": 21.5,
+   "south": 21.5,
+   "east": 30,
+   "west": 30
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 17,
+  "block": 1,
+  "area": 645,
+  "sides": {
+   "north": 21.5,
+   "south": 21.5,
+   "east": 30,
+   "west": 30
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 18,
+  "block": 1,
+  "area": 645,
+  "sides": {
+   "north": 21.5,
+   "south": 21.5,
+   "east": 30,
+   "west": 30
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 19,
+  "block": 1,
+  "area": 645,
+  "sides": {
+   "north": 21.5,
+   "south": 21.5,
+   "east": 30,
+   "west": 30
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 20,
+  "block": 1,
+  "area": 645,
+  "sides": {
+   "north": 21.5,
+   "south": 21.5,
+   "east": 30,
+   "west": 30
+  },
+  "use": "residential",
+  "status": "sold"
+ },
+ {
+  "no": 21,
+  "block": 1,
+  "area": 645,
+  "sides": {
+   "north": 21.5,
+   "south": 21.5,
+   "east": 30,
+   "west": 30
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 22,
+  "block": 1,
+  "area": 639,
+  "sides": {
+   "north": 18.5,
+   "south": 21.5,
+   "east": 26,
+   "west": 30
+  },
+  "use": "residential",
+  "status": "sold"
+ },
+ {
+  "no": 23,
+  "block": 2,
+  "area": 694,
+  "sides": {
+   "north": 17,
+   "south": 20,
+   "east": 35,
+   "west": 31
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 24,
+  "block": 2,
+  "area": 720.9,
+  "sides": {
+   "north": null,
+   "south": null,
+   "east": null,
+   "west": null
+  },
+  "use": "mixed",
+  "status": "available"
+ },
+ {
+  "no": 25,
+  "block": 2,
+  "area": 700,
+  "sides": {
+   "north": 20,
+   "south": 20,
+   "east": 35,
+   "west": 35
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 26,
+  "block": 2,
+  "area": 726.9,
+  "sides": {
+   "north": null,
+   "south": null,
+   "east": null,
+   "west": null
+  },
+  "use": "mixed",
+  "status": "available"
+ },
+ {
+  "no": 27,
+  "block": 2,
+  "area": 700,
+  "sides": {
+   "north": 20,
+   "south": 20,
+   "east": 35,
+   "west": 35
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 28,
+  "block": 2,
+  "area": 726.91,
+  "sides": {
+   "north": null,
+   "south": null,
+   "east": null,
+   "west": null
+  },
+  "use": "mixed",
+  "status": "available"
+ },
+ {
+  "no": 29,
+  "block": 2,
+  "area": 700,
+  "sides": {
+   "north": 20,
+   "south": 20,
+   "east": 35,
+   "west": 35
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 30,
+  "block": 2,
+  "area": 726.9,
+  "sides": {
+   "north": null,
+   "south": null,
+   "east": null,
+   "west": null
+  },
+  "use": "mixed",
+  "status": "available"
+ },
+ {
+  "no": 31,
+  "block": 2,
+  "area": 694,
+  "sides": {
+   "north": 17,
+   "south": 20,
+   "east": 31,
+   "west": 35
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 32,
+  "block": 2,
+  "area": 720.91,
+  "sides": {
+   "north": null,
+   "south": null,
+   "east": null,
+   "west": null
+  },
+  "use": "mixed",
+  "status": "available"
+ },
+ {
+  "no": 33,
+  "block": 3,
+  "area": 1390.46,
+  "sides": {
+   "north": 52,
+   "south": 52,
+   "east": 26.74,
+   "west": 26.74
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 34,
+  "block": 3,
+  "area": 559.49,
+  "sides": {
+   "north": 27.5,
+   "south": 27.5,
+   "east": 20.35,
+   "west": 20.35
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 35,
+  "block": 3,
+  "area": 610.36,
+  "sides": {
+   "north": 30,
+   "south": 30,
+   "east": 20.35,
+   "west": 20.35
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 36,
+  "block": 3,
+  "area": 550,
+  "sides": {
+   "north": 27.5,
+   "south": 27.5,
+   "east": 20,
+   "west": 20
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 37,
+  "block": 3,
+  "area": 600,
+  "sides": {
+   "north": 30,
+   "south": 30,
+   "east": 20,
+   "west": 20
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 38,
+  "block": 3,
+  "area": 550,
+  "sides": {
+   "north": 27.5,
+   "south": 27.5,
+   "east": 20,
+   "west": 20
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 39,
+  "block": 3,
+  "area": 600,
+  "sides": {
+   "north": 30,
+   "south": 30,
+   "east": 20,
+   "west": 20
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 40,
+  "block": 3,
+  "area": 544,
+  "sides": {
+   "north": null,
+   "south": null,
+   "east": null,
+   "west": null
+  },
+  "use": "mixed",
+  "status": "available"
+ },
+ {
+  "no": 41,
+  "block": 3,
+  "area": 594,
+  "sides": {
+   "north": null,
+   "south": null,
+   "east": null,
+   "west": null
+  },
+  "use": "mixed",
+  "status": "available"
+ },
+ {
+  "no": 42,
+  "block": 4,
+  "area": 654,
+  "sides": {
+   "north": null,
+   "south": null,
+   "east": null,
+   "west": null
+  },
+  "use": "mixed",
+  "status": "available"
+ },
+ {
+  "no": 43,
+  "block": 4,
+  "area": 654,
+  "sides": {
+   "north": 19,
+   "south": 22,
+   "east": 30,
+   "west": 26
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 44,
+  "block": 4,
+  "area": 660,
+  "sides": {
+   "north": null,
+   "south": null,
+   "east": null,
+   "west": null
+  },
+  "use": "mixed",
+  "status": "available"
+ },
+ {
+  "no": 45,
+  "block": 4,
+  "area": 660,
+  "sides": {
+   "north": 22,
+   "south": 22,
+   "east": 30,
+   "west": 30
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 46,
+  "block": 4,
+  "area": 660,
+  "sides": {
+   "north": null,
+   "south": null,
+   "east": null,
+   "west": null
+  },
+  "use": "mixed",
+  "status": "available"
+ },
+ {
+  "no": 47,
+  "block": 4,
+  "area": 660,
+  "sides": {
+   "north": 22,
+   "south": 22,
+   "east": 30,
+   "west": 30
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 48,
+  "block": 4,
+  "area": 660,
+  "sides": {
+   "north": 22,
+   "south": 22,
+   "east": 30,
+   "west": 30
+  },
+  "use": "mixed",
+  "status": "available"
+ },
+ {
+  "no": 49,
+  "block": 4,
+  "area": 660,
+  "sides": {
+   "north": 22,
+   "south": 22,
+   "east": 30,
+   "west": 30
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 50,
+  "block": 4,
+  "area": 1058.46,
+  "sides": {
+   "north": 22,
+   "south": 29.21,
+   "east": 18.04,
+   "west": 30
+  },
+  "use": "mixed",
+  "status": "available"
+ },
+ {
+  "no": 51,
+  "block": 4,
+  "area": 660,
+  "sides": {
+   "north": 22,
+   "south": 22,
+   "east": 30,
+   "west": 30
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 52,
+  "block": 4,
+  "area": 791.01,
+  "sides": {
+   "north": 36.52,
+   "south": 22.79,
+   "east": 26.68,
+   "west": 30
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 53,
+  "block": 5,
+  "area": 564.88,
+  "sides": {
+   "north": 27.5,
+   "south": 27.5,
+   "east": 20.54,
+   "west": 20.54
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 54,
+  "block": 5,
+  "area": 550,
+  "sides": {
+   "north": 27.5,
+   "south": 27.5,
+   "east": 20,
+   "west": 13.35
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 55,
+  "block": 5,
+  "area": 550,
+  "sides": {
+   "north": 27.5,
+   "south": 27.5,
+   "east": 20,
+   "west": 20
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 56,
+  "block": 5,
+  "area": 1266.58,
+  "sides": {
+   "north": 49.94,
+   "south": 34.5,
+   "east": 33.74,
+   "west": 30
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 57,
+  "block": 5,
+  "area": 550,
+  "sides": {
+   "north": 27.5,
+   "south": 27.5,
+   "east": 20,
+   "west": 20
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 58,
+  "block": 5,
+  "area": 755.31,
+  "sides": {
+   "north": 25.13,
+   "south": 27.5,
+   "east": 30.32,
+   "west": 20.83
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 59,
+  "block": 5,
+  "area": 858.39,
+  "sides": {
+   "north": 36.33,
+   "south": 20.89,
+   "east": 33.74,
+   "west": 30
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 60,
+  "block": 5,
+  "area": 871.3,
+  "sides": {
+   "north": 29.04,
+   "south": 29.04,
+   "east": 30,
+   "west": 30
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 61,
+  "block": 6,
+  "area": 544,
+  "sides": {
+   "north": 27.5,
+   "south": 24.5,
+   "east": 20,
+   "west": 16
+  },
+  "use": "residential",
+  "status": "sold"
+ },
+ {
+  "no": 62,
+  "block": 6,
+  "area": 550,
+  "sides": {
+   "north": 27.5,
+   "south": 27.5,
+   "east": 20,
+   "west": 20
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 63,
+  "block": 6,
+  "area": 544,
+  "sides": {
+   "north": 24.5,
+   "south": 27.5,
+   "east": 20,
+   "west": 16
+  },
+  "use": "residential",
+  "status": "sold"
+ },
+ {
+  "no": 64,
+  "block": 6,
+  "area": 593.35,
+  "sides": {
+   "north": 17,
+   "south": 20,
+   "east": 25.97,
+   "west": 29.97
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 65,
+  "block": 6,
+  "area": 600.67,
+  "sides": {
+   "north": 20,
+   "south": 20,
+   "east": 30.03,
+   "west": 30.03
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 66,
+  "block": 6,
+  "area": 594.41,
+  "sides": {
+   "north": 20,
+   "south": 17.5,
+   "east": 27.53,
+   "west": 30.03
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 67,
+  "block": 6,
+  "area": 835.6,
+  "sides": {
+   "north": 30,
+   "south": 17.79,
+   "east": 18.91,
+   "west": 27.53
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 68,
+  "block": 6,
+  "area": 600,
+  "sides": {
+   "north": 30,
+   "south": 30,
+   "east": 20,
+   "west": 20
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 69,
+  "block": 6,
+  "area": 600,
+  "sides": {
+   "north": 30,
+   "south": 30,
+   "east": 20,
+   "west": 20
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 70,
+  "block": 7,
+  "area": 660,
+  "sides": {
+   "north": 30,
+   "south": 30,
+   "east": 22,
+   "west": 22
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 71,
+  "block": 7,
+  "area": 660,
+  "sides": {
+   "north": 30,
+   "south": 30,
+   "east": 22,
+   "west": 10.26
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 72,
+  "block": 7,
+  "area": 927.97,
+  "sides": {
+   "north": 29.38,
+   "south": 30,
+   "east": 34.83,
+   "west": 23.48
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 73,
+  "block": 7,
+  "area": 743.89,
+  "sides": {
+   "north": 32.51,
+   "south": 17.08,
+   "east": 33.74,
+   "west": 30
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 74,
+  "block": 7,
+  "area": 600,
+  "sides": {
+   "north": 20,
+   "south": 20,
+   "east": 30,
+   "west": 30
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 75,
+  "block": 7,
+  "area": 880.78,
+  "sides": {
+   "north": 20,
+   "south": 21.64,
+   "east": 33.74,
+   "west": 30
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 76,
+  "block": 7,
+  "area": 660,
+  "sides": {
+   "north": 22,
+   "south": 22,
+   "east": 30,
+   "west": 30
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 77,
+  "block": 7,
+  "area": 660,
+  "sides": {
+   "north": 22,
+   "south": 22,
+   "east": 30,
+   "west": 30
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 78,
+  "block": 7,
+  "area": 660,
+  "sides": {
+   "north": 22,
+   "south": 22,
+   "east": 30,
+   "west": 30
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 79,
+  "block": 7,
+  "area": 660,
+  "sides": {
+   "north": 22,
+   "south": 22,
+   "east": 30,
+   "west": 30
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 80,
+  "block": 7,
+  "area": 594,
+  "sides": {
+   "north": 27,
+   "south": 30,
+   "east": 20,
+   "west": 16
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 81,
+  "block": 7,
+  "area": 600,
+  "sides": {
+   "north": 30,
+   "south": 30,
+   "east": 20,
+   "west": 20
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 82,
+  "block": 7,
+  "area": 594,
+  "sides": {
+   "north": 30,
+   "south": 27,
+   "east": 20,
+   "west": 16
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 83,
+  "block": 27,
+  "area": 14363.5,
+  "sides": {
+   "north": 94,
+   "south": 94,
+   "east": 136,
+   "west": 121.09
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 84,
+  "block": 8,
+  "area": 594,
+  "sides": {
+   "north": 27,
+   "south": 30,
+   "east": 16,
+   "west": 20
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 85,
+  "block": 8,
+  "area": 600,
+  "sides": {
+   "north": 30,
+   "south": 30,
+   "east": 20,
+   "west": 20
+  },
+  "use": "residential",
+  "status": "sold"
+ },
+ {
+  "no": 86,
+  "block": 8,
+  "area": 594,
+  "sides": {
+   "north": 30,
+   "south": 27,
+   "east": 16,
+   "west": 20
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 87,
+  "block": 8,
+  "area": 620,
+  "sides": {
+   "north": 20,
+   "south": 20,
+   "east": 31,
+   "west": 31
+  },
+  "use": "residential",
+  "status": "sold"
+ },
+ {
+  "no": 88,
+  "block": 8,
+  "area": 580,
+  "sides": {
+   "north": 20,
+   "south": 20,
+   "east": 29,
+   "west": 29
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 89,
+  "block": 8,
+  "area": 620,
+  "sides": {
+   "north": 20,
+   "south": 20,
+   "east": 31,
+   "west": 31
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 90,
+  "block": 8,
+  "area": 580,
+  "sides": {
+   "north": 20,
+   "south": 20,
+   "east": 29,
+   "west": 29
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 91,
+  "block": 8,
+  "area": 620,
+  "sides": {
+   "north": 20,
+   "south": 20,
+   "east": 31,
+   "west": 31
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 92,
+  "block": 8,
+  "area": 580,
+  "sides": {
+   "north": 20,
+   "south": 20,
+   "east": 29,
+   "west": 29
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 93,
+  "block": 8,
+  "area": 620,
+  "sides": {
+   "north": 20,
+   "south": 20,
+   "east": 31,
+   "west": 31
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 94,
+  "block": 8,
+  "area": 580,
+  "sides": {
+   "north": 20,
+   "south": 20,
+   "east": 29,
+   "west": 29
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 95,
+  "block": 8,
+  "area": 620,
+  "sides": {
+   "north": 20,
+   "south": 20,
+   "east": 31,
+   "west": 31
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 96,
+  "block": 8,
+  "area": 574,
+  "sides": {
+   "north": 17,
+   "south": 20,
+   "east": 29,
+   "west": 25
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 97,
+  "block": 8,
+  "area": 620,
+  "sides": {
+   "north": 20,
+   "south": 20,
+   "east": 31,
+   "west": 31
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 98,
+  "block": 8,
+  "area": 791.85,
+  "sides": {
+   "north": 29,
+   "south": 38.11,
+   "east": 23.5,
+   "west": 25.1
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 99,
+  "block": 8,
+  "area": 741.7,
+  "sides": {
+   "north": 18.11,
+   "south": 29.74,
+   "east": 31,
+   "west": 33.11
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 100,
+  "block": 8,
+  "area": 691.93,
+  "sides": {
+   "north": 30,
+   "south": 25.03,
+   "east": 18.21,
+   "west": 22.34
+  },
+  "use": "mixed",
+  "status": "available"
+ },
+ {
+  "no": 101,
+  "block": 8,
+  "area": 600,
+  "sides": {
+   "north": 30,
+   "south": 30,
+   "east": 20,
+   "west": 20
+  },
+  "use": "mixed",
+  "status": "available"
+ },
+ {
+  "no": 102,
+  "block": 8,
+  "area": 600,
+  "sides": {
+   "north": 30,
+   "south": 30,
+   "east": 20,
+   "west": 20
+  },
+  "use": "mixed",
+  "status": "available"
+ },
+ {
+  "no": 103,
+  "block": 9,
+  "area": 715.85,
+  "sides": {
+   "north": 30,
+   "south": 30,
+   "east": 15.9,
+   "west": 23.86
+  },
+  "use": "mixed",
+  "status": "available"
+ },
+ {
+  "no": 104,
+  "block": 9,
+  "area": 715.85,
+  "sides": {
+   "north": 30,
+   "south": 30,
+   "east": 23.86,
+   "west": 23.86
+  },
+  "use": "mixed",
+  "status": "available"
+ },
+ {
+  "no": 105,
+  "block": 9,
+  "area": 1079.83,
+  "sides": {
+   "north": 29.95,
+   "south": 15.4,
+   "east": 27.7,
+   "west": 17
+  },
+  "use": "mixed",
+  "status": "available"
+ },
+ {
+  "no": 106,
+  "block": 9,
+  "area": 625.59,
+  "sides": {
+   "north": 15.4,
+   "south": 26.59,
+   "east": 29.8,
+   "west": 31.83
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 107,
+  "block": 9,
+  "area": 589.92,
+  "sides": {
+   "north": 20,
+   "south": 17,
+   "east": 25.8,
+   "west": 29.8
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 108,
+  "block": 9,
+  "area": 591.83,
+  "sides": {
+   "north": 14.5,
+   "south": 20,
+   "east": 26.2,
+   "west": 27.7
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 109,
+  "block": 10,
+  "area": 594,
+  "sides": {
+   "north": 30,
+   "south": 26,
+   "east": 20,
+   "west": 17
+  },
+  "use": "residential",
+  "status": "sold"
+ },
+ {
+  "no": 110,
+  "block": 10,
+  "area": 600,
+  "sides": {
+   "north": 30,
+   "south": 30,
+   "east": 20,
+   "west": 20
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 111,
+  "block": 10,
+  "area": 594,
+  "sides": {
+   "north": 26,
+   "south": 30,
+   "east": 20,
+   "west": 17
+  },
+  "use": "residential",
+  "status": "sold"
+ },
+ {
+  "no": 112,
+  "block": 10,
+  "area": 600,
+  "sides": {
+   "north": 20,
+   "south": 20,
+   "east": 30,
+   "west": 30
+  },
+  "use": "residential",
+  "status": "sold"
+ },
+ {
+  "no": 113,
+  "block": 10,
+  "area": 600,
+  "sides": {
+   "north": 20,
+   "south": 20,
+   "east": 30,
+   "west": 30
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 114,
+  "block": 10,
+  "area": 600,
+  "sides": {
+   "north": 20,
+   "south": 20,
+   "east": 30,
+   "west": 30
+  },
+  "use": "residential",
+  "status": "sold"
+ },
+ {
+  "no": 115,
+  "block": 10,
+  "area": 600,
+  "sides": {
+   "north": 20,
+   "south": 20,
+   "east": 30,
+   "west": 30
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 116,
+  "block": 10,
+  "area": 587.75,
+  "sides": {
+   "north": 17.5,
+   "south": 17,
+   "east": 23.5,
+   "west": 30
+  },
+  "use": "residential",
+  "status": "sold"
+ },
+ {
+  "no": 117,
+  "block": 10,
+  "area": 587.75,
+  "sides": {
+   "north": 16,
+   "south": 17.5,
+   "east": 24.5,
+   "west": 30
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 118,
+  "block": 11,
+  "area": 755.81,
+  "sides": {
+   "north": 22.59,
+   "south": 29.2,
+   "east": 27.5,
+   "west": 25.8
+  },
+  "use": "mixed",
+  "status": "available"
+ },
+ {
+  "no": 119,
+  "block": 11,
+  "area": 616,
+  "sides": {
+   "north": 22.4,
+   "south": 22.4,
+   "east": 27.5,
+   "west": 27.5
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 120,
+  "block": 11,
+  "area": 616,
+  "sides": {
+   "north": 22.4,
+   "south": 22.4,
+   "east": 27.5,
+   "west": 27.5
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 121,
+  "block": 11,
+  "area": 616,
+  "sides": {
+   "north": 22.4,
+   "south": 22.4,
+   "east": 27.5,
+   "west": 27.5
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 122,
+  "block": 11,
+  "area": 616,
+  "sides": {
+   "north": 22.4,
+   "south": 22.4,
+   "east": 27.5,
+   "west": 27.5
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 123,
+  "block": 11,
+  "area": 616,
+  "sides": {
+   "north": 22.4,
+   "south": 22.4,
+   "east": 27.5,
+   "west": 27.5
+  },
+  "use": "residential",
+  "status": "sold"
+ },
+ {
+  "no": 124,
+  "block": 11,
+  "area": 616,
+  "sides": {
+   "north": 22.4,
+   "south": 22.4,
+   "east": 27.5,
+   "west": 27.5
+  },
+  "use": "residential",
+  "status": "sold"
+ },
+ {
+  "no": 125,
+  "block": 11,
+  "area": 616,
+  "sides": {
+   "north": 22.4,
+   "south": 22.4,
+   "east": 27.5,
+   "west": 27.5
+  },
+  "use": "residential",
+  "status": "sold"
+ },
+ {
+  "no": 126,
+  "block": 11,
+  "area": 616,
+  "sides": {
+   "north": 22.4,
+   "south": 22.4,
+   "east": 27.5,
+   "west": 27.5
+  },
+  "use": "residential",
+  "status": "sold"
+ },
+ {
+  "no": 127,
+  "block": 11,
+  "area": 616,
+  "sides": {
+   "north": 22.4,
+   "south": 22.4,
+   "east": 27.5,
+   "west": 27.5
+  },
+  "use": "residential",
+  "status": "sold"
+ },
+ {
+  "no": 128,
+  "block": 11,
+  "area": 616,
+  "sides": {
+   "north": 22.4,
+   "south": 22.4,
+   "east": 27.5,
+   "west": 27.5
+  },
+  "use": "residential",
+  "status": "sold"
+ },
+ {
+  "no": 129,
+  "block": 11,
+  "area": 610,
+  "sides": {
+   "north": 22.4,
+   "south": 19.4,
+   "east": 23.5,
+   "west": 27.5
+  },
+  "use": "residential",
+  "status": "sold"
+ },
+ {
+  "no": 130,
+  "block": 11,
+  "area": 610,
+  "sides": {
+   "north": 19.4,
+   "south": 22.4,
+   "east": 23.5,
+   "west": 27.5
+  },
+  "use": "residential",
+  "status": "sold"
+ },
+ {
+  "no": 131,
+  "block": 12,
+  "area": 594,
+  "sides": {
+   "north": 17,
+   "south": 20,
+   "east": 30,
+   "west": 26
+  },
+  "use": "residential",
+  "status": "sold"
+ },
+ {
+  "no": 132,
+  "block": 12,
+  "area": 600,
+  "sides": {
+   "north": 20,
+   "south": 20,
+   "east": 30,
+   "west": 30
+  },
+  "use": "residential",
+  "status": "sold"
+ },
+ {
+  "no": 133,
+  "block": 12,
+  "area": 600,
+  "sides": {
+   "north": 20,
+   "south": 20,
+   "east": 30,
+   "west": 30
+  },
+  "use": "residential",
+  "status": "sold"
+ },
+ {
+  "no": 134,
+  "block": 12,
+  "area": 593.75,
+  "sides": {
+   "north": 17.5,
+   "south": 20,
+   "east": 27.5,
+   "west": 30
+  },
+  "use": "residential",
+  "status": "sold"
+ },
+ {
+  "no": 135,
+  "block": 12,
+  "area": 593.75,
+  "sides": {
+   "north": 17.5,
+   "south": 20,
+   "east": 30,
+   "west": 27.5
+  },
+  "use": "residential",
+  "status": "sold"
+ },
+ {
+  "no": 136,
+  "block": 13,
+  "area": 605,
+  "sides": {
+   "north": 22,
+   "south": 22,
+   "east": 27.5,
+   "west": 27.5
+  },
+  "use": "residential",
+  "status": "sold"
+ },
+ {
+  "no": 137,
+  "block": 13,
+  "area": 599,
+  "sides": {
+   "north": 22,
+   "south": 19,
+   "east": 27.5,
+   "west": 23.5
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 138,
+  "block": 13,
+  "area": 577.5,
+  "sides": {
+   "north": 21,
+   "south": 21,
+   "east": 27.5,
+   "west": 27.5
+  },
+  "use": "residential",
+  "status": "sold"
+ },
+ {
+  "no": 139,
+  "block": 13,
+  "area": 577.5,
+  "sides": {
+   "north": 21,
+   "south": 21,
+   "east": 27.5,
+   "west": 27.5
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 140,
+  "block": 13,
+  "area": 577.5,
+  "sides": {
+   "north": 21,
+   "south": 21,
+   "east": 27.5,
+   "west": 27.5
+  },
+  "use": "residential",
+  "status": "sold"
+ },
+ {
+  "no": 141,
+  "block": 13,
+  "area": 577.5,
+  "sides": {
+   "north": 21,
+   "south": 21,
+   "east": 27.5,
+   "west": 27.5
+  },
+  "use": "residential",
+  "status": "sold"
+ },
+ {
+  "no": 142,
+  "block": 13,
+  "area": 577.5,
+  "sides": {
+   "north": 21,
+   "south": 21,
+   "east": 27.5,
+   "west": 27.5
+  },
+  "use": "residential",
+  "status": "sold"
+ },
+ {
+  "no": 143,
+  "block": 13,
+  "area": 577.5,
+  "sides": {
+   "north": 21,
+   "south": 21,
+   "east": 27.5,
+   "west": 27.5
+  },
+  "use": "residential",
+  "status": "sold"
+ },
+ {
+  "no": 144,
+  "block": 13,
+  "area": 577.5,
+  "sides": {
+   "north": 21,
+   "south": 21,
+   "east": 27.5,
+   "west": 27.5
+  },
+  "use": "residential",
+  "status": "sold"
+ },
+ {
+  "no": 145,
+  "block": 13,
+  "area": 577.5,
+  "sides": {
+   "north": 21,
+   "south": 21,
+   "east": 27.5,
+   "west": 27.5
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 146,
+  "block": 13,
+  "area": 577.5,
+  "sides": {
+   "north": 21,
+   "south": 21,
+   "east": 27.5,
+   "west": 27.5
+  },
+  "use": "residential",
+  "status": "sold"
+ },
+ {
+  "no": 147,
+  "block": 13,
+  "area": 577.5,
+  "sides": {
+   "north": 21,
+   "south": 21,
+   "east": 27.5,
+   "west": 27.5
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 148,
+  "block": 13,
+  "area": 577.5,
+  "sides": {
+   "north": 21,
+   "south": 21,
+   "east": 27.5,
+   "west": 27.5
+  },
+  "use": "residential",
+  "status": "sold"
+ },
+ {
+  "no": 149,
+  "block": 13,
+  "area": 577.5,
+  "sides": {
+   "north": 21,
+   "south": 21,
+   "east": 27.5,
+   "west": 27.5
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 150,
+  "block": 13,
+  "area": 550,
+  "sides": {
+   "north": 20,
+   "south": 20,
+   "east": 27.5,
+   "west": 27.5
+  },
+  "use": "residential",
+  "status": "sold"
+ },
+ {
+  "no": 151,
+  "block": 13,
+  "area": 986.53,
+  "sides": {
+   "north": 43.12,
+   "south": 26.14,
+   "east": 27.15,
+   "west": 27.5
+  },
+  "use": "residential",
+  "status": "sold"
+ },
+ {
+  "no": 152,
+  "block": 13,
+  "area": 830.43,
+  "sides": {
+   "north": 37.27,
+   "south": 23.12,
+   "east": 30.93,
+   "west": 27.5
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 153,
+  "block": 14,
+  "area": 550,
+  "sides": {
+   "north": 27.5,
+   "south": 27.5,
+   "east": 20,
+   "west": 20
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 154,
+  "block": 14,
+  "area": 550,
+  "sides": {
+   "north": 27.5,
+   "south": 27.5,
+   "east": 20,
+   "west": 20
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 155,
+  "block": 14,
+  "area": 550,
+  "sides": {
+   "north": 27.5,
+   "south": 27.5,
+   "east": 20,
+   "west": 20
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 156,
+  "block": 14,
+  "area": 550,
+  "sides": {
+   "north": 27.5,
+   "south": 27.5,
+   "east": 20,
+   "west": 20
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 157,
+  "block": 14,
+  "area": 550,
+  "sides": {
+   "north": 27.5,
+   "south": 27.5,
+   "east": 20,
+   "west": 20
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 158,
+  "block": 14,
+  "area": 550,
+  "sides": {
+   "north": 27.5,
+   "south": 27.5,
+   "east": 20,
+   "west": 20
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 159,
+  "block": 14,
+  "area": 550,
+  "sides": {
+   "north": 27.5,
+   "south": 27.5,
+   "east": 20,
+   "west": 20
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 160,
+  "block": 14,
+  "area": 550,
+  "sides": {
+   "north": 27.5,
+   "south": 27.5,
+   "east": 20,
+   "west": 20
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 161,
+  "block": 14,
+  "area": 550,
+  "sides": {
+   "north": 27.5,
+   "south": 27.5,
+   "east": 20,
+   "west": 20
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 162,
+  "block": 14,
+  "area": 550,
+  "sides": {
+   "north": 27.5,
+   "south": 27.5,
+   "east": 20,
+   "west": 20
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 163,
+  "block": 14,
+  "area": 550,
+  "sides": {
+   "north": 27.5,
+   "south": 27.5,
+   "east": 20,
+   "west": 20
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 164,
+  "block": 14,
+  "area": 550,
+  "sides": {
+   "north": 27.5,
+   "south": 27.5,
+   "east": 20,
+   "west": 20
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 165,
+  "block": 14,
+  "area": 550,
+  "sides": {
+   "north": 27.5,
+   "south": 27.5,
+   "east": 20,
+   "west": 20
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 166,
+  "block": 14,
+  "area": 734.9,
+  "sides": {
+   "north": 26.94,
+   "south": 27.5,
+   "east": 32.58,
+   "west": 14.6
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 167,
+  "block": 14,
+  "area": 639.7,
+  "sides": {
+   "north": 24.4,
+   "south": 27.5,
+   "east": 27.46,
+   "west": 12.58
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 168,
+  "block": 15,
+  "area": 555.75,
+  "sides": {
+   "north": 24.94,
+   "south": 14.98,
+   "east": 24.59,
+   "west": 25
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 169,
+  "block": 15,
+  "area": 500,
+  "sides": {
+   "north": 20,
+   "south": 20,
+   "east": 25,
+   "west": 25
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 170,
+  "block": 15,
+  "area": 677.16,
+  "sides": {
+   "north": 34.98,
+   "south": 16.6,
+   "east": 25.35,
+   "west": 25
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 171,
+  "block": 15,
+  "area": 500,
+  "sides": {
+   "north": 20,
+   "south": 20,
+   "east": 25,
+   "west": 25
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 172,
+  "block": 15,
+  "area": 500,
+  "sides": {
+   "north": 20,
+   "south": 20,
+   "east": 25,
+   "west": 25
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 173,
+  "block": 15,
+  "area": 500,
+  "sides": {
+   "north": 20,
+   "south": 20,
+   "east": 25,
+   "west": 25
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 174,
+  "block": 15,
+  "area": 500,
+  "sides": {
+   "north": 20,
+   "south": 20,
+   "east": 25,
+   "west": 25
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 175,
+  "block": 15,
+  "area": 500,
+  "sides": {
+   "north": 20,
+   "south": 20,
+   "east": 25,
+   "west": 25
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 176,
+  "block": 15,
+  "area": 500,
+  "sides": {
+   "north": 20,
+   "south": 20,
+   "east": 25,
+   "west": 25
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 177,
+  "block": 15,
+  "area": 500,
+  "sides": {
+   "north": 20,
+   "south": 20,
+   "east": 25,
+   "west": 25
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 178,
+  "block": 15,
+  "area": 500,
+  "sides": {
+   "north": 20,
+   "south": 20,
+   "east": 25,
+   "west": 25
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 179,
+  "block": 15,
+  "area": 511.23,
+  "sides": {
+   "north": 16.73,
+   "south": 21.64,
+   "east": 25,
+   "west": 21.07
+  },
+  "use": "residential",
+  "status": "sold"
+ },
+ {
+  "no": 180,
+  "block": 15,
+  "area": 558.99,
+  "sides": {
+   "north": 21.64,
+   "south": 20.55,
+   "east": 25,
+   "west": 21.07
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 181,
+  "block": 16,
+  "area": 920.34,
+  "sides": {
+   "north": 31.89,
+   "south": 18.14,
+   "east": 35.47,
+   "west": 33.83
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 182,
+  "block": 16,
+  "area": 672.58,
+  "sides": {
+   "north": 20.06,
+   "south": 20.03,
+   "east": 33.83,
+   "west": 33.43
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 183,
+  "block": 16,
+  "area": 979.69,
+  "sides": {
+   "north": 38.17,
+   "south": 16.09,
+   "east": 34.92,
+   "west": 33.36
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 184,
+  "block": 16,
+  "area": 664.44,
+  "sides": {
+   "north": 20.06,
+   "south": 20.03,
+   "east": 33.43,
+   "west": 33.02
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 185,
+  "block": 16,
+  "area": 656.06,
+  "sides": {
+   "north": 20.03,
+   "south": 20,
+   "east": 33.36,
+   "west": 32.24
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 186,
+  "block": 16,
+  "area": 656.3,
+  "sides": {
+   "north": 20.06,
+   "south": 20.03,
+   "east": 33.02,
+   "west": 32.61
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 187,
+  "block": 16,
+  "area": 633.63,
+  "sides": {
+   "north": 20.03,
+   "south": 20,
+   "east": 32.24,
+   "west": 21.12
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 188,
+  "block": 16,
+  "area": 655.55,
+  "sides": {
+   "north": 17.47,
+   "south": 20.45,
+   "east": 32.61,
+   "west": 28.2
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 189,
+  "block": 16,
+  "area": 617.67,
+  "sides": {
+   "north": 20.45,
+   "south": 17.42,
+   "east": 31.12,
+   "west": 25.98
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 190,
+  "block": 17,
+  "area": 594,
+  "sides": {
+   "north": 30,
+   "south": 26,
+   "east": 17,
+   "west": 20
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 191,
+  "block": 17,
+  "area": 594,
+  "sides": {
+   "north": 30,
+   "south": 26,
+   "east": 20,
+   "west": 17
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 192,
+  "block": 17,
+  "area": 600,
+  "sides": {
+   "north": 30,
+   "south": 30,
+   "east": 20,
+   "west": 20
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 193,
+  "block": 17,
+  "area": 600,
+  "sides": {
+   "north": 30,
+   "south": 30,
+   "east": 20,
+   "west": 20
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 194,
+  "block": 17,
+  "area": 600,
+  "sides": {
+   "north": 30,
+   "south": 30,
+   "east": 20,
+   "west": 20
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 195,
+  "block": 17,
+  "area": 600,
+  "sides": {
+   "north": 30,
+   "south": 30,
+   "east": 20,
+   "west": 20
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 196,
+  "block": 17,
+  "area": 600,
+  "sides": {
+   "north": 30,
+   "south": 30,
+   "east": 20,
+   "west": 20
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 197,
+  "block": 17,
+  "area": 600,
+  "sides": {
+   "north": 30,
+   "south": 30,
+   "east": 20,
+   "west": 20
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 198,
+  "block": 17,
+  "area": 600,
+  "sides": {
+   "north": 30,
+   "south": 30,
+   "east": 20,
+   "west": 20
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 199,
+  "block": 17,
+  "area": 600,
+  "sides": {
+   "north": 30,
+   "south": 30,
+   "east": 20,
+   "west": 20
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 200,
+  "block": 17,
+  "area": 746.11,
+  "sides": {
+   "north": 26.09,
+   "south": 30,
+   "east": 23.22,
+   "west": 23.92
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 201,
+  "block": 17,
+  "area": 677.34,
+  "sides": {
+   "north": 26.09,
+   "south": 30,
+   "east": 23.92,
+   "west": 18.63
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 202,
+  "block": 18,
+  "area": 581.87,
+  "sides": {
+   "north": 21.6,
+   "south": 18.58,
+   "east": 23.65,
+   "west": 26.82
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 203,
+  "block": 18,
+  "area": 581.89,
+  "sides": {
+   "north": 18.65,
+   "south": 21.6,
+   "east": 23.65,
+   "west": 26.82
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 204,
+  "block": 18,
+  "area": 528.82,
+  "sides": {
+   "north": 20.01,
+   "south": 20,
+   "east": 26.82,
+   "west": 26.06
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 205,
+  "block": 18,
+  "area": 528.82,
+  "sides": {
+   "north": 20.06,
+   "south": 20.01,
+   "east": 26.82,
+   "west": 26.06
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 206,
+  "block": 18,
+  "area": 513.54,
+  "sides": {
+   "north": 20.01,
+   "south": 20,
+   "east": 26.06,
+   "west": 25.3
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 207,
+  "block": 18,
+  "area": 513.54,
+  "sides": {
+   "north": 20.06,
+   "south": 20.01,
+   "east": 26.06,
+   "west": 25.3
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 208,
+  "block": 18,
+  "area": 498.26,
+  "sides": {
+   "north": 20.01,
+   "south": 20,
+   "east": 25.3,
+   "west": 24.53
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 209,
+  "block": 18,
+  "area": 498.26,
+  "sides": {
+   "north": 20.06,
+   "south": 20.01,
+   "east": 25.3,
+   "west": 24.53
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 210,
+  "block": 18,
+  "area": 482.98,
+  "sides": {
+   "north": 20.01,
+   "south": 20,
+   "east": 24.53,
+   "west": 23.77
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 211,
+  "block": 18,
+  "area": 482.98,
+  "sides": {
+   "north": 20.06,
+   "south": 20.01,
+   "east": 24.53,
+   "west": 23.77
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 212,
+  "block": 18,
+  "area": 780.56,
+  "sides": {
+   "north": 29.86,
+   "south": 34.3,
+   "east": 23.77,
+   "west": 20.43
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 213,
+  "block": 18,
+  "area": 588.41,
+  "sides": {
+   "north": 18.12,
+   "south": 29.86,
+   "east": 23.77,
+   "west": 20.71
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 214,
+  "block": 19,
+  "area": 843.61,
+  "sides": {
+   "north": 29,
+   "south": 30.94,
+   "east": 15.47,
+   "west": 34.53
+  },
+  "use": "mixed",
+  "status": "available"
+ },
+ {
+  "no": 215,
+  "block": 19,
+  "area": 707.92,
+  "sides": {
+   "north": 28.5,
+   "south": 30.41,
+   "east": 19.5,
+   "west": 30.18
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 216,
+  "block": 19,
+  "area": 638,
+  "sides": {
+   "north": 29,
+   "south": 29,
+   "east": 22,
+   "west": 22
+  },
+  "use": "mixed",
+  "status": "available"
+ },
+ {
+  "no": 217,
+  "block": 19,
+  "area": 627,
+  "sides": {
+   "north": 28.5,
+   "south": 28.5,
+   "east": 22,
+   "west": 22
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 218,
+  "block": 19,
+  "area": 638,
+  "sides": {
+   "north": 29,
+   "south": 29,
+   "east": 22,
+   "west": 22
+  },
+  "use": "mixed",
+  "status": "available"
+ },
+ {
+  "no": 219,
+  "block": 19,
+  "area": 627,
+  "sides": {
+   "north": 28.5,
+   "south": 28.5,
+   "east": 22,
+   "west": 22
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 220,
+  "block": 19,
+  "area": 638,
+  "sides": {
+   "north": 29,
+   "south": 29,
+   "east": 22,
+   "west": 22
+  },
+  "use": "mixed",
+  "status": "available"
+ },
+ {
+  "no": 221,
+  "block": 19,
+  "area": 570,
+  "sides": {
+   "north": 28.5,
+   "south": 28.5,
+   "east": 20,
+   "west": 20
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 222,
+  "block": 19,
+  "area": 853.26,
+  "sides": {
+   "north": 25.56,
+   "south": 29,
+   "east": 20,
+   "west": 18.16
+  },
+  "use": "mixed",
+  "status": "available"
+ },
+ {
+  "no": 223,
+  "block": 19,
+  "area": 649.02,
+  "sides": {
+   "north": 25.39,
+   "south": 28.5,
+   "east": 26.21,
+   "west": 13.87
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 224,
+  "block": 20,
+  "area": 789.73,
+  "sides": {
+   "north": 26.12,
+   "south": 33.48,
+   "east": 25,
+   "west": 23.6
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 225,
+  "block": 20,
+  "area": 502,
+  "sides": {
+   "north": 11.22,
+   "south": 26.12,
+   "east": 25,
+   "west": 23.07
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 226,
+  "block": 20,
+  "area": 500,
+  "sides": {
+   "north": 20,
+   "south": 20,
+   "east": 25,
+   "west": 25
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 227,
+  "block": 20,
+  "area": 500,
+  "sides": {
+   "north": 20,
+   "south": 20,
+   "east": 25,
+   "west": 25
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 228,
+  "block": 21,
+  "area": 593.46,
+  "sides": {
+   "north": 20,
+   "south": 16.86,
+   "east": 25.83,
+   "west": 30
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 229,
+  "block": 21,
+  "area": 594.02,
+  "sides": {
+   "north": 17.01,
+   "south": 20,
+   "east": 26,
+   "west": 30
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 230,
+  "block": 21,
+  "area": 600,
+  "sides": {
+   "north": 20,
+   "south": 20,
+   "east": 30,
+   "west": 30
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 231,
+  "block": 21,
+  "area": 600,
+  "sides": {
+   "north": 20,
+   "south": 20,
+   "east": 30,
+   "west": 30
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 232,
+  "block": 21,
+  "area": 615,
+  "sides": {
+   "north": 20.5,
+   "south": 20.5,
+   "east": 30,
+   "west": 30
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 233,
+  "block": 21,
+  "area": 615,
+  "sides": {
+   "north": 20.5,
+   "south": 20.5,
+   "east": 30,
+   "west": 30
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 234,
+  "block": 21,
+  "area": 706.91,
+  "sides": {
+   "north": 23.56,
+   "south": 23.56,
+   "east": 30,
+   "west": 30
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 235,
+  "block": 21,
+  "area": 706.91,
+  "sides": {
+   "north": 23.56,
+   "south": 23.56,
+   "east": 30,
+   "west": 30
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 236,
+  "block": 21,
+  "area": 630,
+  "sides": {
+   "north": 21,
+   "south": 21,
+   "east": 30,
+   "west": 30
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 237,
+  "block": 21,
+  "area": 873.99,
+  "sides": {
+   "north": 22.17,
+   "south": 36.1,
+   "east": 30,
+   "west": 33.08
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 238,
+  "block": 21,
+  "area": 609.55,
+  "sides": {
+   "north": 15.1,
+   "south": 22.07,
+   "east": 30,
+   "west": 15.06
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 239,
+  "block": 21,
+  "area": 747.97,
+  "sides": {
+   "north": 30,
+   "south": 35.02,
+   "east": 15.06,
+   "west": 25.52
+  },
+  "use": "mixed",
+  "status": "available"
+ },
+ {
+  "no": 240,
+  "block": 21,
+  "area": 726.14,
+  "sides": {
+   "north": 30,
+   "south": 30,
+   "east": 24.2,
+   "west": 24.2
+  },
+  "use": "mixed",
+  "status": "available"
+ },
+ {
+  "no": 241,
+  "block": 21,
+  "area": 760.41,
+  "sides": {
+   "north": 30,
+   "south": 30,
+   "east": 25.35,
+   "west": 25.35
+  },
+  "use": "mixed",
+  "status": "available"
+ },
+ {
+  "no": 242,
+  "block": 21,
+  "area": 873.04,
+  "sides": {
+   "north": 26.33,
+   "south": 30,
+   "east": 22.05,
+   "west": 25.74
+  },
+  "use": "mixed",
+  "status": "available"
+ },
+ {
+  "no": 243,
+  "block": 21,
+  "area": 755.64,
+  "sides": {
+   "north": 24.6,
+   "south": 19.99,
+   "east": 26.67,
+   "west": 26.33
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 244,
+  "block": 21,
+  "area": 543.81,
+  "sides": {
+   "north": 18,
+   "south": 18.09,
+   "east": 18.36,
+   "west": 26.67
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 245,
+  "block": 22,
+  "area": 641.6,
+  "sides": {
+   "north": 18.56,
+   "south": 18.01,
+   "east": 30.49,
+   "west": 22.93
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 246,
+  "block": 22,
+  "area": 635.76,
+  "sides": {
+   "north": 21,
+   "south": 21,
+   "east": 30.06,
+   "west": 30.49
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 247,
+  "block": 22,
+  "area": 626.7,
+  "sides": {
+   "north": 21,
+   "south": 21,
+   "east": 29.63,
+   "west": 30.06
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 248,
+  "block": 22,
+  "area": 617.64,
+  "sides": {
+   "north": 21,
+   "south": 21,
+   "east": 29.2,
+   "west": 29.63
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 249,
+  "block": 22,
+  "area": 608.58,
+  "sides": {
+   "north": 21,
+   "south": 21,
+   "east": 28.76,
+   "west": 29.2
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 250,
+  "block": 22,
+  "area": 579.4,
+  "sides": {
+   "north": 17.46,
+   "south": 17.97,
+   "east": 20.34,
+   "west": 28.76
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 251,
+  "block": 23,
+  "area": 623.98,
+  "sides": {
+   "north": 17.99,
+   "south": 21,
+   "east": 30,
+   "west": 26
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 252,
+  "block": 23,
+  "area": 624.52,
+  "sides": {
+   "north": 21,
+   "south": 18.14,
+   "east": 30,
+   "west": 26.17
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 253,
+  "block": 23,
+  "area": 630,
+  "sides": {
+   "north": 21,
+   "south": 21,
+   "east": 30,
+   "west": 30
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 254,
+  "block": 23,
+  "area": 630,
+  "sides": {
+   "north": 21,
+   "south": 21,
+   "east": 30,
+   "west": 30
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 255,
+  "block": 23,
+  "area": 630,
+  "sides": {
+   "north": 21,
+   "south": 21,
+   "east": 30,
+   "west": 30
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 256,
+  "block": 23,
+  "area": 630,
+  "sides": {
+   "north": 21,
+   "south": 21,
+   "east": 30,
+   "west": 30
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 257,
+  "block": 23,
+  "area": 629.2,
+  "sides": {
+   "north": 21.01,
+   "south": 20.94,
+   "east": 30,
+   "west": 30
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 258,
+  "block": 23,
+  "area": 626.99,
+  "sides": {
+   "north": 20.94,
+   "south": 20.86,
+   "east": 30,
+   "west": 30
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 259,
+  "block": 23,
+  "area": 724.81,
+  "sides": {
+   "north": 35.27,
+   "south": 35.27,
+   "east": 20.59,
+   "west": 20.51
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 260,
+  "block": 23,
+  "area": 705.45,
+  "sides": {
+   "north": 35.27,
+   "south": 35.27,
+   "east": 20,
+   "west": 20
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 261,
+  "block": 23,
+  "area": 680.09,
+  "sides": {
+   "north": 35.27,
+   "south": 31.27,
+   "east": 16.41,
+   "west": 5.01
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 262,
+  "block": 24,
+  "area": 557.75,
+  "sides": {
+   "north": 17.5,
+   "south": 20.5,
+   "east": 27.5,
+   "west": 23.5
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 263,
+  "block": 24,
+  "area": 557.75,
+  "sides": {
+   "north": 20.5,
+   "south": 17.5,
+   "east": 27.5,
+   "west": 23.5
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 264,
+  "block": 24,
+  "area": 563.75,
+  "sides": {
+   "north": 20.5,
+   "south": 20.5,
+   "east": 27.5,
+   "west": 27.5
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 265,
+  "block": 24,
+  "area": 563.75,
+  "sides": {
+   "north": 20.5,
+   "south": 20.5,
+   "east": 27.5,
+   "west": 27.5
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 266,
+  "block": 24,
+  "area": 563.75,
+  "sides": {
+   "north": 20.5,
+   "south": 20.5,
+   "east": 27.5,
+   "west": 27.5
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 267,
+  "block": 24,
+  "area": 563.75,
+  "sides": {
+   "north": 20.5,
+   "south": 20.5,
+   "east": 27.5,
+   "west": 27.5
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 268,
+  "block": 24,
+  "area": 563.75,
+  "sides": {
+   "north": 20.5,
+   "south": 20.5,
+   "east": 27.5,
+   "west": 27.5
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 269,
+  "block": 24,
+  "area": 563.75,
+  "sides": {
+   "north": 20.5,
+   "south": 20.5,
+   "east": 27.5,
+   "west": 27.5
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 270,
+  "block": 24,
+  "area": 563.75,
+  "sides": {
+   "north": 20.5,
+   "south": 20.5,
+   "east": 27.5,
+   "west": 27.5
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 271,
+  "block": 24,
+  "area": 563.75,
+  "sides": {
+   "north": 20.5,
+   "south": 20.5,
+   "east": 27.5,
+   "west": 27.5
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 272,
+  "block": 24,
+  "area": 563.75,
+  "sides": {
+   "north": 20.5,
+   "south": 20.5,
+   "east": 27.5,
+   "west": 27.5
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 273,
+  "block": 24,
+  "area": 563.75,
+  "sides": {
+   "north": 20.5,
+   "south": 20.5,
+   "east": 27.5,
+   "west": 27.5
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 274,
+  "block": 24,
+  "area": 614.9,
+  "sides": {
+   "north": 19.81,
+   "south": 20.31,
+   "east": 21,
+   "west": 27.5
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 275,
+  "block": 24,
+  "area": 614.92,
+  "sides": {
+   "north": 20.31,
+   "south": 19.81,
+   "east": 21,
+   "west": 27.5
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 276,
+  "block": 25,
+  "area": 768.75,
+  "sides": {
+   "north": 24.29,
+   "south": 23.63,
+   "east": 31.84,
+   "west": 32.33
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 277,
+  "block": 25,
+  "area": 632.63,
+  "sides": {
+   "north": 20,
+   "south": 20,
+   "east": 31.43,
+   "west": 31.84
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 278,
+  "block": 25,
+  "area": 624.42,
+  "sides": {
+   "north": 20,
+   "south": 20,
+   "east": 31.02,
+   "west": 31.43
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 279,
+  "block": 25,
+  "area": 616.2,
+  "sides": {
+   "north": 20,
+   "south": 20,
+   "east": 30.6,
+   "west": 31.02
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 280,
+  "block": 25,
+  "area": 607.99,
+  "sides": {
+   "north": 20,
+   "south": 20,
+   "east": 30.19,
+   "west": 30.6
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 281,
+  "block": 25,
+  "area": 599.77,
+  "sides": {
+   "north": 20,
+   "south": 20,
+   "east": 29.78,
+   "west": 30.19
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 282,
+  "block": 25,
+  "area": 591.56,
+  "sides": {
+   "north": 20,
+   "south": 20,
+   "east": 29.37,
+   "west": 29.78
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 283,
+  "block": 25,
+  "area": 590.83,
+  "sides": {
+   "north": 20,
+   "south": 20.52,
+   "east": 28.96,
+   "west": 29.37
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 284,
+  "block": 26,
+  "area": 672.73,
+  "sides": {
+   "north": 22.7,
+   "south": 22.15,
+   "east": 30,
+   "west": 30
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 285,
+  "block": 26,
+  "area": 660,
+  "sides": {
+   "north": 22,
+   "south": 22,
+   "east": 30,
+   "west": 30
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 286,
+  "block": 26,
+  "area": 1254.41,
+  "sides": {
+   "north": 42.22,
+   "south": 34.1,
+   "east": 26.54,
+   "west": 30
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 287,
+  "block": 26,
+  "area": 600.1,
+  "sides": {
+   "north": 30,
+   "south": 30,
+   "east": 20,
+   "west": 20
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 288,
+  "block": 26,
+  "area": 843.24,
+  "sides": {
+   "north": 48.25,
+   "south": 36.08,
+   "east": 23.23,
+   "west": 20
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 289,
+  "block": 26,
+  "area": 600.1,
+  "sides": {
+   "north": 30,
+   "south": 30,
+   "east": 20,
+   "west": 20
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 290,
+  "block": 26,
+  "area": 599.8,
+  "sides": {
+   "north": 36.08,
+   "south": 23.9,
+   "east": 23.23,
+   "west": 20
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 291,
+  "block": 26,
+  "area": 566.32,
+  "sides": {
+   "north": 20,
+   "south": 17,
+   "east": 28.41,
+   "west": 24.82
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 292,
+  "block": 26,
+  "area": 707.9,
+  "sides": {
+   "north": 33.91,
+   "south": 12.83,
+   "east": 28.57,
+   "west": 28.41
+  },
+  "use": "residential",
+  "status": "available"
+ },
+ {
+  "no": 293,
+  "block": 11,
+  "area": 480.58,
+  "sides": {
+   "north": 12.36,
+   "south": 22.59,
+   "east": 27.5,
+   "west": 29.34
+  },
+  "use": "mixed",
+  "status": "available"
+ }
+]

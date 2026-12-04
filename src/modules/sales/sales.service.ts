@@ -40,6 +40,7 @@ import { PlotsRepository } from '../plots/plots.repository';
 import { Project } from '../projects/projects.interface';
 import { ProjectsRepository } from '../projects/projects.repository';
 import { ProjectsService } from '../projects/projects.service';
+import { plotLabel } from '../activity-log/activity-log.labels';
 import { RevalidateService } from '../revalidate/revalidate.service';
 import { ReserveSaleDto } from './dto/reserve-sale.dto';
 import { SalesParamsDto } from './dto/sales-params.dto';
@@ -225,6 +226,7 @@ export class SalesService {
       plotsFrom: PlotStatus.AVAILABLE,
       plotsTo: PlotStatus.RESERVED,
       blockNo: new Map(outcome.blocks.map((b) => [b.id, b.no])),
+      buyerName: dto.buyerName,
       lead: lead ? { ...lead, to: outcome.leadTo } : null,
       extra: { buyerName: dto.buyerName, salespersonId },
     });
@@ -325,6 +327,7 @@ export class SalesService {
       plotsFrom: rule.plotsFrom,
       plotsTo: rule.plotsTo,
       blockNo: new Map(outcome.blocks.map((b) => [b.id, b.no])),
+      buyerName: current.buyerName,
       lead: lead ? { ...lead, to: outcome.leadTo } : null,
       extra: reason ? { reason } : {},
     });
@@ -345,6 +348,7 @@ export class SalesService {
       plotsFrom: PlotStatus;
       plotsTo: PlotStatus;
       blockNo: Map<number, number>;
+      buyerName: string;
       lead: {
         id: number;
         name: string;
@@ -373,6 +377,7 @@ export class SalesService {
         action,
         entityType: ActivityEntityType.SALE,
         entityId: saleId,
+        label: info.buyerName,
         projectId: project.id,
         description: `${actor.name} ${verb} sale #${saleId} (plot ${listNos(plotNos)})`,
         ...(step !== 'reserve' && {
@@ -395,6 +400,7 @@ export class SalesService {
         action: ActivityAction.PLOT_STATUS_CHANGED,
         entityType: ActivityEntityType.PLOT,
         entityId: plot.id,
+        label: plotLabel(plot.no),
         projectId: project.id,
         description: `Plot ${plot.no} ${info.plotsFrom} → ${info.plotsTo} (sale #${saleId} ${verb} by ${actor.name})`,
         changes: { status: { from: info.plotsFrom, to: info.plotsTo } },
@@ -412,6 +418,7 @@ export class SalesService {
         action: ActivityAction.LEAD_STATUS_CHANGED,
         entityType: ActivityEntityType.LEAD,
         entityId: info.lead.id,
+        label: info.lead.name,
         projectId: project.id,
         description: `Lead ${info.lead.name} ${info.lead.status} → ${info.lead.to} (sale #${saleId} ${verb})`,
         changes: { status: { from: info.lead.status, to: info.lead.to } },

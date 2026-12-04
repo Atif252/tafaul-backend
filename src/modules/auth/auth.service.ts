@@ -305,6 +305,7 @@ export class AuthService {
       action: ActivityAction.USER_PASSWORD_CHANGED,
       entityType: ActivityEntityType.USER,
       entityId: user.id,
+      label: user.name,
       description: `${user.name} changed their password`,
     });
   }

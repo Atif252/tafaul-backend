@@ -100,7 +100,11 @@ describe('PlotsService (price and status changes)', () => {
       price: { from: 914_592, to: 950_000.5 },
     });
     expect(log.actorName).toBe('Admin');
-    expect(log.metadata).toMatchObject({ projectSlug: P1, plotNo: 56 });
+    expect(log.metadata).toMatchObject({
+      projectSlug: P1,
+      plotNo: 56,
+      label: 'قطعة 56',
+    });
   });
 
   it('refuses removing the price of an available plot in a priced project', async () => {
@@ -214,10 +218,11 @@ describe('PlotsService (price and status changes)', () => {
     await block!.reload();
     expect(Number(block!.price)).toBe(Math.round((before * 110) / 100));
     await flush();
-    const logs = await tdb.models.activityLogModel.count({
+    const logs = await tdb.models.activityLogModel.findAll({
       where: { action: 'BLOCK_PRICE_CHANGED', entityId: block!.id },
     });
-    expect(logs).toBe(1);
+    expect(logs).toHaveLength(1);
+    expect(logs[0].metadata).toMatchObject({ label: 'بلك 30' });
   });
 
   it('refuses bad bulk requests', async () => {

@@ -18,6 +18,8 @@ export class ActivityLogResponseEntity {
   action: string;
   entityType: string;
   entityId: number;
+  /** metadata.label: 'قطعة 56', a name, a buyer. Null on rows from before labels. */
+  entityLabel: string | null;
   projectId: number | null;
   description: string;
   changes: Record<string, { from: any; to: any }> | null;
@@ -36,6 +38,8 @@ export class ActivityLogResponseEntity {
     this.description = row.description;
     this.changes = json(row.changes);
     this.metadata = json(row.metadata);
+    const label = (this.metadata as { label?: unknown } | null)?.label;
+    this.entityLabel = typeof label === 'string' ? label : null;
     this.createdAt = row.createdAt;
   }
 }

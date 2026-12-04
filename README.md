@@ -224,7 +224,10 @@ is saved (a refused change saves nothing):
 
 Every price, status, lead, sale and staff change writes an `activity_logs` row
 with `{ field: { from, to } }` changes (prices in riyals), through
-`ActivityLogService.safeLog`/`safeLogBulk`, which never throw.
+`ActivityLogService.safeLog`/`safeLogBulk`, which never throw. Each row also
+carries `metadata.label`, a human label for its record ('قطعة 56', 'بلك 19',
+the lead's or staff member's name, a sale's buyer), returned by
+`GET /activity-logs` as `entityLabel` (null on rows written before labels).
 
 ## Public contract and the website's webhook
 

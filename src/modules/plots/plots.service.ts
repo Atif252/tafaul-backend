@@ -21,6 +21,7 @@ import {
 import { Project } from '../projects/projects.interface';
 import { ProjectsRepository } from '../projects/projects.repository';
 import { ProjectsService } from '../projects/projects.service';
+import { blockLabel, plotLabel } from '../activity-log/activity-log.labels';
 import { RevalidateService } from '../revalidate/revalidate.service';
 import { BulkPlotsDto } from './dto/bulk-plots.dto';
 import { PlotsParamsDto } from './dto/plots-params.dto';
@@ -414,6 +415,7 @@ export class PlotsService {
             : ActivityAction.PLOT_PRICE_CHANGED,
           entityType: ActivityEntityType.PLOT,
           entityId: before.id,
+          label: plotLabel(before.no),
           projectId: project.id,
           description: `${actor.name} changed plot ${before.no}: ${Object.entries(
             changes,
@@ -436,6 +438,7 @@ export class PlotsService {
         action: ActivityAction.BLOCK_PRICE_CHANGED,
         entityType: ActivityEntityType.BLOCK,
         entityId: before.id,
+        label: blockLabel(before.no),
         projectId: project.id,
         description: `${actor.name} changed block ${before.no}: ${describe('price', riyals(before.price), riyals(next.price))}`,
         changes: {

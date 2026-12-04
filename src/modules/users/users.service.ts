@@ -90,6 +90,7 @@ export class UsersService {
       action: ActivityAction.USER_CREATED,
       entityType: ActivityEntityType.USER,
       entityId: user.id,
+      label: user.name,
       description: `${actor.name} created the ${user.role} account of ${user.name}`,
       metadata: { email: user.email, role: user.role },
     });
@@ -122,6 +123,7 @@ export class UsersService {
         action: ActivityAction.USER_UPDATED,
         entityType: ActivityEntityType.USER,
         entityId: user.id,
+        label: user.name,
         description: `${actor.name} updated ${user.name}'s account`,
         changes,
       });
@@ -142,6 +144,7 @@ export class UsersService {
         action: ActivityAction.USER_DEACTIVATED,
         entityType: ActivityEntityType.USER,
         entityId: user.id,
+        label: user.name,
         description: `${actor.name} deactivated ${user.name}`,
         changes: { isActive: { from: true, to: false } },
       });
@@ -162,6 +165,7 @@ export class UsersService {
         action: ActivityAction.USER_ACTIVATED,
         entityType: ActivityEntityType.USER,
         entityId: user.id,
+        label: user.name,
         description: `${actor.name} reactivated ${user.name}`,
         changes: { isActive: { from: false, to: true } },
       });
@@ -191,6 +195,7 @@ export class UsersService {
       action: ActivityAction.USER_PASSWORD_RESET,
       entityType: ActivityEntityType.USER,
       entityId: user.id,
+      label: user.name,
       description: `${actor.name} reset ${user.name}'s password`,
     });
 

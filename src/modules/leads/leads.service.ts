@@ -99,6 +99,7 @@ export class LeadsService {
       action: ActivityAction.LEAD_CREATED,
       entityType: ActivityEntityType.LEAD,
       entityId: lead.id,
+      label: lead.name,
       projectId: project?.id ?? null,
       description: `New lead from the website: ${lead.name}`,
       metadata: {
@@ -210,6 +211,7 @@ export class LeadsService {
       action: ActivityAction.LEAD_CREATED,
       entityType: ActivityEntityType.LEAD,
       entityId: lead.id,
+      label: lead.name,
       projectId: project?.id ?? null,
       description: `${actor.name} added the lead ${lead.name}`,
       metadata: {
@@ -235,6 +237,7 @@ export class LeadsService {
         action: ActivityAction.LEAD_ASSIGNED,
         entityType: ActivityEntityType.LEAD,
         entityId: id,
+        label: lead.name,
         projectId: lead.projectId,
         description: assigneeName
           ? `${actor.name} assigned the lead ${lead.name} to ${assigneeName}`
@@ -257,6 +260,7 @@ export class LeadsService {
         action: ActivityAction.LEAD_STATUS_CHANGED,
         entityType: ActivityEntityType.LEAD,
         entityId: id,
+        label: lead.name,
         projectId: lead.projectId,
         description: `${actor.name} moved the lead ${lead.name} from ${lead.status} to ${status}`,
         changes: { status: { from: lead.status, to: status } },
@@ -274,6 +278,7 @@ export class LeadsService {
       action: ActivityAction.LEAD_NOTE_ADDED,
       entityType: ActivityEntityType.LEAD,
       entityId: id,
+      label: lead.name,
       projectId: lead.projectId,
       description: `${actor.name} added a note to the lead ${lead.name}`,
       metadata: { noteId: note.id, ...this.projectMeta(lead) },

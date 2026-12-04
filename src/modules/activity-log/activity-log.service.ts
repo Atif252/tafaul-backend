@@ -23,6 +23,12 @@ export interface LogActivityParams {
   action: ActivityAction;
   entityType: ActivityEntityType;
   entityId: number;
+  /**
+   * A human label for the record: 'قطعة N', 'بلك N', a lead's or staff
+   * member's name, a sale's buyer. Stored as metadata.label and returned as
+   * entityLabel (activity-log.labels.ts).
+   */
+  label: string;
   projectId?: number | null;
   description: string;
   changes?: Record<string, { from: any; to: any }> | null;
@@ -65,8 +71,13 @@ export class ActivityLogService {
       projectId: params.projectId ?? null,
       description: params.description,
       changes: params.changes ?? null,
-      metadata: params.metadata ?? null,
+      metadata: ActivityLogService.withLabel(params),
     });
+  }
+
+  /** The row's metadata with its label folded in. */
+  static withLabel(params: LogActivityParams): Record<string, any> {
+    return { ...(params.metadata ?? {}), label: params.label };
   }
 
   /**
@@ -95,10 +106,11 @@ export class ActivityLogService {
     if (!list || list.length === 0) return;
     try {
       const written = await this.activityLogRepo.createMany(
-        list.map((p) => ({
+        list.map(({ label: _label, ...p }) => ({
           ...p,
           actorName: p.actorName ?? null,
           projectId: p.projectId ?? null,
+          metadata: ActivityLogService.withLabel({ ...p, label: _label }),
         })),
       );
       if (written === 0) {

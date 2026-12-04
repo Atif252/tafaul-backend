@@ -76,6 +76,19 @@ describe('SalesService (reservation rules on the seeded project)', () => {
       where: { entityType: 'PLOT', entityId: await plotId(tdb.models, P1, 56) },
     });
     expect(logs.map((l) => l.action)).toContain('PLOT_STATUS_CHANGED');
+    expect(logs.every((l) => l.metadata?.label === 'قطعة 56')).toBe(true);
+    const saleLog = await tdb.models.activityLogModel.findOne({
+      where: { entityType: 'SALE', entityId: sale.id },
+    });
+    expect(saleLog!.metadata).toMatchObject({ label: buyer.buyerName });
+    const leadLog = await tdb.models.activityLogModel.findOne({
+      where: {
+        entityType: 'LEAD',
+        entityId: lead.id,
+        action: 'LEAD_STATUS_CHANGED',
+      },
+    });
+    expect(leadLog!.metadata).toMatchObject({ label: lead.name });
   });
 
   it('refuses a plot that is not available (409 PLOT_NOT_AVAILABLE)', async () => {

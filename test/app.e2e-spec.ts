@@ -166,6 +166,7 @@ describe('Tafaul API (e2e)', () => {
     const detail = await asAdmin(api().get(`/plots/${id}`)).expect(200);
     expect(detail.body.data.plot.history[0]).toMatchObject({
       action: 'PLOT_PRICE_CHANGED',
+      entityLabel: 'قطعة 56',
       changes: { price: { from: 914592, to: 960000.5 } },
     });
   });
@@ -279,6 +280,17 @@ describe('Tafaul API (e2e)', () => {
       api().get('/activity-logs').query({ projectSlug: P1, limit: 5 }),
     ).expect(200);
     expect(logs.body.data.activityLogs.length).toBeGreaterThan(0);
+    // Every row carries a human label for its record.
+    for (const row of logs.body.data.activityLogs as any[]) {
+      expect(typeof row.entityLabel).toBe('string');
+      expect(row.metadata.label).toBe(row.entityLabel);
+    }
+    const staff = await asAdmin(
+      api()
+        .get('/activity-logs')
+        .query({ entityType: 'USER', entityId: salesId }),
+    ).expect(200);
+    expect(staff.body.data.activityLogs[0].entityLabel).toBe('سارة');
   });
 
   it('refuses reserving part of a block sold whole', async () => {
